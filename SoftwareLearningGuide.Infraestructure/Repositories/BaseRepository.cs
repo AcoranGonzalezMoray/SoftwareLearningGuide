@@ -2,11 +2,11 @@ using Microsoft.EntityFrameworkCore;
 using SoftwareLearningGuide.Application.Command.Ports;
 using SoftwareLearningGuide.Infraestructure.Data.Context;
 
-/// <summary>
-/// Repositorio base abstracto con operaciones CRUD comunes.
-/// Solo gestiona operaciones en memoria sobre el DbContext.
-/// El guardado real se realiza a través de IUnitOfWork.
-/// </summary>
+
+
+
+
+
 public abstract class BaseRepository<TEntity, TId, TIdValue> : IBaseRepository<TEntity, TIdValue>
     where TEntity : class {
     protected readonly ApplicationDbContext _context;

@@ -3,9 +3,9 @@ namespace SoftwareLearningGuide.Core.Business.ValueObjects;
 using SoftwareLearningGuide.Core.Business.Errors;
 using SoftwareLearningGuide.Core.Business.Exceptions;
 
-/// <summary>
-/// Value Object que representa un ID de Producto.
-/// </summary>
+
+
+
 public record ProductId {
     public Guid Value { get; }
 

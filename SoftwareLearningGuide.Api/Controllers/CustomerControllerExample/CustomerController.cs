@@ -11,9 +11,9 @@ using SoftwareLearningGuide.Application.Query.GetCustomer;
 
 namespace SoftwareLearningGuide.Api.Controllers.CustomerControllerExample;
 
-/// <summary>
-/// Controller de Customers que demuestra CQRS con MediatR.
-/// </summary>
+
+
+
 [ApiController]
 [ApiVersion("1.0")]
 [Authorize(Policy = CognitoPolicies.RequireNormalRole)]
@@ -28,10 +28,10 @@ public class CustomerController : ControllerBase {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
-    /// <summary>
-    /// GET api/v1/customer
-    /// Obtiene todos los clientes.
-    /// </summary>
+
+
+
+
     [HttpGet]
     [FeatureGate(FeatureToggleNames.FT_ENABLE_CUSTOMER_LIST)]
     [ProducesResponseType(typeof(GetAllCustomersQueryResponse), StatusCodes.Status200OK)]
@@ -55,10 +55,10 @@ public class CustomerController : ControllerBase {
         }
     }
 
-    /// <summary>
-    /// GET api/v1/customer/{id}
-    /// Obtiene un cliente por su ID.
-    /// </summary>
+
+
+
+
     [HttpGet("{id:guid}")]
     [FeatureGate(FeatureToggleNames.FT_ENABLE_CUSTOMER_RETRIEVAL)]
     [ProducesResponseType(typeof(GetCustomerQueryResponse), StatusCodes.Status200OK)]
@@ -84,10 +84,10 @@ public class CustomerController : ControllerBase {
         }
     }
 
-    /// <summary>
-    /// POST api/v1/customer
-    /// Crea un nuevo cliente.
-    /// </summary>
+
+
+
+
     [HttpPost]
     [FeatureGate(FeatureToggleNames.FT_ENABLE_CUSTOMER_CREATION)]
     [ProducesResponseType(typeof(object), StatusCodes.Status201Created)]

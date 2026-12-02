@@ -7,10 +7,10 @@ using System.Data;
 
 namespace SoftwareLearningGuide.Application.Query.GetOrder;
 
-/// <summary>
-/// Handler de MediatR para GetOrderQuery.
-/// Usa Dapper para lectura directa contra la base de datos.
-/// </summary>
+
+
+
+
 public sealed class GetOrderQueryHandler : IRequestHandler<GetOrderQuery, Result<GetOrderQueryResponse>> {
     private readonly IDbConnection _connection;
 

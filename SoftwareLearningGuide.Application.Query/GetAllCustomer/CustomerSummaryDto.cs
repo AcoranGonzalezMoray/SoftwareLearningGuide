@@ -1,8 +1,8 @@
 namespace SoftwareLearningGuide.Application.Query.GetAllCustomer;
 
-/// <summary>
-/// DTO resumido para Customer en listados.
-/// </summary>
+
+
+
 public sealed record CustomerSummaryDto {
     public Guid Id { get; init; }
     public string FirstName { get; init; } = string.Empty;

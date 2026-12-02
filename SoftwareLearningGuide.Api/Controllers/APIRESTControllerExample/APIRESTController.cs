@@ -9,7 +9,7 @@ namespace SoftwareLearningGuide.Api.Controllers.APIRESTControllerExample {
     [ApiVersion("2.0")]
     [Route("api/v{version:apiVersion}/[controller]")]
     public class APIRESTController : ControllerBase {
-        // In-memory store for illustration purposes
+
         private static readonly ConcurrentDictionary<int, ItemDto> _store = new() {
             [1] = new ItemDto { Id = 1, Name = "Manzana", Description = "Fruta roja", CreatedAt = DateTime.UtcNow },
             [2] = new ItemDto { Id = 2, Name = "Pera", Description = "Fruta verde", CreatedAt = DateTime.UtcNow }
@@ -17,8 +17,8 @@ namespace SoftwareLearningGuide.Api.Controllers.APIRESTControllerExample {
 
         private static int _nextId = 3;
 
-        // GET api/apirest
-        // Ejemplo: filtros por query, paginado y orden
+
+
         [HttpGet]
         public ActionResult<IEnumerable<ItemDto>> GetAll([FromQuery] string? q, [FromQuery] int page = 1, [FromQuery] int pageSize = 10, CancellationToken cancellationToken = default) {
             cancellationToken.ThrowIfCancellationRequested();
@@ -36,7 +36,7 @@ namespace SoftwareLearningGuide.Api.Controllers.APIRESTControllerExample {
             return Ok(items);
         }
 
-        // GET api/apirest/5
+
         [HttpGet("{id:int}")]
         public ActionResult<ItemDto> GetById([FromRoute] int id) {
             if (_store.TryGetValue(id, out var item))
@@ -45,7 +45,7 @@ namespace SoftwareLearningGuide.Api.Controllers.APIRESTControllerExample {
             return NotFound();
         }
 
-        // GET api/apirest/headers -> lee un header personalizado
+
         [HttpGet("headers")]
         public ActionResult ReadHeader([FromHeader(Name = "X-Request-ID")] string? requestId) {
             if (string.IsNullOrEmpty(requestId))
@@ -54,7 +54,7 @@ namespace SoftwareLearningGuide.Api.Controllers.APIRESTControllerExample {
             return Ok(new { RequestId = requestId });
         }
 
-        // POST api/apirest
+
         [HttpPost]
         public ActionResult<ItemDto> Create([FromBody][Required] CreateItemDto dto) {
             if (!ModelState.IsValid)
@@ -73,7 +73,7 @@ namespace SoftwareLearningGuide.Api.Controllers.APIRESTControllerExample {
             return CreatedAtAction(nameof(GetById), new { id = item.Id }, item);
         }
 
-        // PUT api/apirest/5 -> reemplaza la entidad completa
+
         [HttpPut("{id:int}")]
         public ActionResult<ItemDto> Replace([FromRoute] int id, [FromBody][Required] CreateItemDto dto) {
             if (!_store.ContainsKey(id))
@@ -91,13 +91,13 @@ namespace SoftwareLearningGuide.Api.Controllers.APIRESTControllerExample {
             return Ok(item);
         }
 
-        // PATCH api/apirest/5 -> actualización parcial simple (ilustrativa)
+
         [HttpPatch("{id:int}")]
         public ActionResult<ItemDto> Patch([FromRoute] int id, [FromBody] JsonElement patchBody) {
             if (!_store.TryGetValue(id, out var item))
                 return NotFound();
 
-            // Soporta propiedades: name, description
+
             if (patchBody.ValueKind != JsonValueKind.Object)
                 return BadRequest("Body debe ser un objeto JSON con propiedades a actualizar.");
 
@@ -114,7 +114,7 @@ namespace SoftwareLearningGuide.Api.Controllers.APIRESTControllerExample {
             return Ok(item);
         }
 
-        // DELETE api/apirest/5
+
         [HttpDelete("{id:int}")]
         public ActionResult Delete([FromRoute] int id) {
             if (!_store.TryRemove(id, out _))
@@ -123,14 +123,14 @@ namespace SoftwareLearningGuide.Api.Controllers.APIRESTControllerExample {
             return NoContent();
         }
 
-        // POST api/apirest/upload -> subir un fichero por form-data
+
         [HttpPost("upload")]
         [RequestSizeLimit(10 * 1024 * 1024)] // 10 MB ilustrativo
         public async Task<ActionResult> UploadFile([FromForm] IFormFile file, CancellationToken cancellationToken) {
             if (file == null || file.Length == 0)
                 return BadRequest("Fichero vacío");
 
-            // No guardamos en disco en este ejemplo, solo leemos algunos bytes
+
             using var stream = file.OpenReadStream();
             var buffer = new byte[Math.Min((int)file.Length, 1024)];
             await stream.ReadExactlyAsync(buffer, cancellationToken);
@@ -138,7 +138,7 @@ namespace SoftwareLearningGuide.Api.Controllers.APIRESTControllerExample {
             return Ok(new { file.FileName, file.Length, sample = Convert.ToBase64String(buffer) });
         }
 
-        // Ejemplos de respuestas de error/estado
+
         [HttpGet("forbidden")]
         public ActionResult ForbiddenExample() => Forbid();
 
@@ -148,7 +148,7 @@ namespace SoftwareLearningGuide.Api.Controllers.APIRESTControllerExample {
         [HttpGet("problem")]
         public ActionResult ProblemExample() => Problem(detail: "Ejemplo de ProblemDetails", statusCode: StatusCodes.Status500InternalServerError);
 
-        // Ejemplo de streaming simple (IAsyncEnumerable)
+
         [HttpGet("stream")]
         public async IAsyncEnumerable<ItemDto> StreamAll([FromQuery] int count = 10) {
             for (var i = 0; i < count; i++) {
@@ -158,7 +158,7 @@ namespace SoftwareLearningGuide.Api.Controllers.APIRESTControllerExample {
         }
     }
 
-    // DTOs y modelos usados en el controlador (solo ilustración)
+
     public record ItemDto {
         public int Id { get; init; }
         public string Name { get; set; } = string.Empty;

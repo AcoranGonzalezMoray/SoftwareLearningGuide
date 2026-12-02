@@ -5,10 +5,10 @@ using SoftwareLearningGuide.Core.Business.ValueObjects;
 
 namespace SoftwareLearningGuide.Infraestructure.Data.Configurations;
 
-/// <summary>
-/// Configuración de EF para la entidad OrderLine.
-/// Mapea el ValueObject Money como Owned Type en columnas UnitPrice y Currency.
-/// </summary>
+
+
+
+
 public class OrderLineConfiguration : IEntityTypeConfiguration<OrderLine> {
     public void Configure(EntityTypeBuilder<OrderLine> builder) {
         builder.ToTable("OrderLines");

@@ -16,7 +16,7 @@ namespace SoftwareLearningGuide.Api.Extensions {
             var otlpEndpoint = otelOptions.Otlp.Endpoint;
             OtlpExportProtocol otlpProtocol = GetOtlpExportProtocol(otelOptions.Otlp.Protocol);
 
-            // 1. Trazas y Métricas
+
             var builder = services.AddOpenTelemetry()
                 .ConfigureResource(resource => resource.AddService(otelOptions.ServiceName))
                 .WithTracing(tracing => {
@@ -46,7 +46,7 @@ namespace SoftwareLearningGuide.Api.Extensions {
                     }
                 });
 
-            // 2. Logging estructurado
+
             logging.ClearProviders();
             logging.AddConsole();
             logging.AddOpenTelemetry(options => {

@@ -5,11 +5,11 @@ using SoftwareLearningGuide.Infraestructure.Data.Entities;
 
 namespace SoftwareLearningGuide.Infraestructure.Data.Context;
 
-/// <summary>
-/// DbContext de Entity Framework para el lado de Command (escritura).
-/// Gestiona las entidades del dominio y sus configuraciones.
-/// La tabla DomainOutboxMessages se gestiona via OutboxMessageConfiguration.
-/// </summary>
+
+
+
+
+
 public class ApplicationDbContext : DbContext {
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderLine> OrderLines => Set<OrderLine>();

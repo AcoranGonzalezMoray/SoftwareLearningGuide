@@ -6,10 +6,10 @@ using SoftwareLearningGuide.Core.Business.ValueObjects;
 
 namespace SoftwareLearningGuide.Infraestructure.Data.Configurations;
 
-/// <summary>
-/// Configuración de EF para la entidad Order (Agregado).
-/// Mapea ValueObjects como Owned Types y usa el campo privado _lines para la colección.
-/// </summary>
+
+
+
+
 public class OrderConfiguration : IEntityTypeConfiguration<Order> {
     public void Configure(EntityTypeBuilder<Order> builder) {
         builder.ToTable("Orders");

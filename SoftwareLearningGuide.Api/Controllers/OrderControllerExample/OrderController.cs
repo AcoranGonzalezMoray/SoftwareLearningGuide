@@ -14,11 +14,11 @@ using SoftwareLearningGuide.Application.Query.GetOrderQuery;
 
 namespace SoftwareLearningGuide.Api.Controllers.OrderControllerExample;
 
-/// <summary>
-/// Controller de Orders que demuestra CQRS con MediatR.
-/// El controller NO conoce los handlers: solo despacha queries/commands
-/// y MediatR resuelve automáticamente el handler correspondiente.
-/// </summary>
+
+
+
+
+
 [ApiController]
 [ApiVersion("1.0")]
 [Authorize(Policy = CognitoPolicies.RequireNormalRole)]
@@ -37,10 +37,10 @@ public class OrderController : ControllerBase {
         _featureManager = featureManager ?? throw new ArgumentNullException(nameof(featureManager));
     }
 
-    /// <summary>
-    /// GET api/v1/order
-    /// Obtiene todas las ordenes usando GetAllOrdersQuery (Dapper, lectura).
-    /// </summary>
+
+
+
+
     [HttpGet]
     [FeatureGate(FeatureToggleNames.FT_ENABLE_ORDER_LIST)]
     [ProducesResponseType(typeof(GetAllOrdersQueryResponse), StatusCodes.Status200OK)]
@@ -64,10 +64,10 @@ public class OrderController : ControllerBase {
         }
     }
 
-    /// <summary>
-    /// GET api/v1/order/{id}
-    /// Obtiene una orden por su ID usando GetOrderQuery (Dapper, lectura).
-    /// </summary>
+
+
+
+
     [HttpGet("{id:guid}")]
     [FeatureGate(FeatureToggleNames.FT_ENABLE_ORDER_RETRIEVAL)]
     [ProducesResponseType(typeof(GetOrderQueryResponse), StatusCodes.Status200OK)]
@@ -92,10 +92,10 @@ public class OrderController : ControllerBase {
         }
     }
 
-    /// <summary>
-    /// POST api/v1/order
-    /// Crea una nueva orden usando CreateOrderCommand (EF Core, escritura).
-    /// </summary>
+
+
+
+
     [HttpPost]
     [ProducesResponseType(typeof(object), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

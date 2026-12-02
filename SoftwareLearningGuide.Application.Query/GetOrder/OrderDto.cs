@@ -1,8 +1,8 @@
 namespace SoftwareLearningGuide.Application.Query.GetOrder;
 
-/// <summary>
-/// DTO de lectura para Order. Proyecta los datos necesarios para la capa de presentación.
-/// </summary>
+
+
+
 public sealed record OrderDto {
     public Guid Id { get; init; }
     public Guid CustomerId { get; init; }
@@ -26,9 +26,9 @@ public sealed record OrderDto {
     public List<OrderLineDto> Lines { get; init; } = new();
 }
 
-/// <summary>
-/// DTO de lectura para OrderLine.
-/// </summary>
+
+
+
 public sealed record OrderLineDto {
     public Guid Id { get; init; }
     public Guid ProductId { get; init; }

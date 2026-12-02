@@ -8,7 +8,7 @@ namespace SoftwareLearningGuide.Api.Controllers.WeatherForecastControllerExample
     [ApiVersion("2.0")]
     [Route("api/v{version:apiVersion}/[controller]")]
     public class WeatherForecastV2Controller(ILogger<WeatherForecastV2Controller> logger) : ControllerBase {
-        // Medidor para capturar métricas
+
         private static readonly Meter MeterInstance = new Meter("SoftwareLearningGuide.Api.Weather", "1.0.0");
         private static readonly Counter<int> ForecastRequests = MeterInstance.CreateCounter<int>(
             "weather.forecast.requests",
@@ -27,11 +27,11 @@ namespace SoftwareLearningGuide.Api.Controllers.WeatherForecastControllerExample
 
         [HttpGet(Name = "GetWeatherForecastV2")]
         public IEnumerable<WeatherForecast> Get() {
-            // Generar un correlation ID para rastrear toda la solicitud
+
             var correlationId = HttpContext.TraceIdentifier;
             var requestStartTime = Stopwatch.GetTimestamp();
 
-            // 1. Crear un scope de logging con información contextual relevante
+
             using (logger.BeginScope(new Dictionary<string, object>
             {
                 { "CorrelationId", correlationId },
@@ -47,12 +47,12 @@ namespace SoftwareLearningGuide.Api.Controllers.WeatherForecastControllerExample
                     HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown");
 
                 try {
-                    // Registrar métrica: contador de solicitudes
+
                     ForecastRequests.Add(1, new KeyValuePair<string, object?>("version", "2.0"));
 
                     var stopwatch = Stopwatch.StartNew();
 
-                    // 2. Generar datos del pronóstico
+
                     var forecast = Enumerable.Range(1, 5).Select(index => new WeatherForecast {
                         Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
                         TemperatureC = Random.Shared.Next(-20, 55),
@@ -61,7 +61,7 @@ namespace SoftwareLearningGuide.Api.Controllers.WeatherForecastControllerExample
 
                     stopwatch.Stop();
 
-                    // Registrar métrica: tiempo de generación
+
                     ForecastGenerationTime.Record(stopwatch.Elapsed.TotalMilliseconds,
                         new KeyValuePair<string, object?>("forecast_count", forecast.Length));
 

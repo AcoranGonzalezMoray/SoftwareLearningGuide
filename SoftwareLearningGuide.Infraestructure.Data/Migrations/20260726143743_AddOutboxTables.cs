@@ -3,9 +3,9 @@
 #nullable disable
 
 namespace SoftwareLearningGuide.Infraestructure.Data.Migrations {
-    /// <inheritdoc />
+
     public partial class AddOutboxTables : Migration {
-        /// <inheritdoc />
+
         protected override void Up(MigrationBuilder migrationBuilder) {
             migrationBuilder.CreateTable(
                 name: "InboxState",
@@ -123,7 +123,7 @@ namespace SoftwareLearningGuide.Infraestructure.Data.Migrations {
                 column: "Created");
         }
 
-        /// <inheritdoc />
+
         protected override void Down(MigrationBuilder migrationBuilder) {
             migrationBuilder.DropTable(
                 name: "OutboxMessage");

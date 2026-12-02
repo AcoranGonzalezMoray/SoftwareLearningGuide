@@ -6,10 +6,10 @@ using System.Data;
 
 namespace SoftwareLearningGuide.Application.Query.GetAllProducts;
 
-/// <summary>
-/// Handler de MediatR para GetAllProductsQuery.
-/// Usa Dapper para lectura directa contra la base de datos.
-/// </summary>
+
+
+
+
 public sealed class GetAllProductsQueryHandler : IRequestHandler<GetAllProductsQuery, Result<GetAllProductsQueryResponse>> {
     private readonly IDbConnection _connection;
 

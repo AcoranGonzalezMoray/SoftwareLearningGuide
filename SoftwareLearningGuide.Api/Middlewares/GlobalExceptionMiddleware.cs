@@ -3,10 +3,10 @@ using System.Text.Json;
 
 namespace SoftwareLearningGuide.Api.Middlewares;
 
-/// <summary>
-/// Middleware global que captura cualquier excepción no controlada
-/// y la loguea antes de devolver una respuesta 500 al cliente.
-/// </summary>
+
+
+
+
 public sealed class GlobalExceptionMiddleware {
     private readonly RequestDelegate _next;
     private readonly ILogger<GlobalExceptionMiddleware> _logger;

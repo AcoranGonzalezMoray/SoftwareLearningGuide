@@ -1,14 +1,14 @@
 namespace SoftwareLearningGuide.Core.Business.Errors;
 
-/// <summary>
-/// Catálogo centralizado de mensajes de error del dominio.
-/// Cada método genera un mensaje descriptivo con contexto de la entidad afectada y su ID.
-/// Evita mensajes genéricos y facilita la localización/estandarización de errores.
-/// </summary>
+
+
+
+
+
 public static class DomainErrors {
-    /// <summary>
-    /// Errores de validación del Producto.
-    /// </summary>
+
+
+
     public static class Product {
         public static string NameCannotBeEmpty(Guid productId)
             => $"El nombre del Producto con ID: {productId} no puede estar vacío.";
@@ -59,9 +59,9 @@ public static class DomainErrors {
             => $"No se encontró el Producto con ID: {productId} en el sistema.";
     }
 
-    /// <summary>
-    /// Errores de validación de la Línea de Pedido (OrderLine).
-    /// </summary>
+
+
+
     public static class OrderLine {
         public static string ProductNameCannotBeEmpty(Guid productId)
             => $"El nombre del producto en la línea con ProductId: {productId} no puede estar vacío.";
@@ -82,9 +82,9 @@ public static class DomainErrors {
             => "La cantidad de la línea de pedido debe ser mayor a cero.";
     }
 
-    /// <summary>
-    /// Errores de validación del Pedido (Order).
-    /// </summary>
+
+
+
     public static class Order {
         public static string ProductCannotBeNull()
             => "El producto no puede ser nulo al agregar al Pedido.";
@@ -162,9 +162,9 @@ public static class DomainErrors {
             => "El Segundo ProductId no puede ser nulo.";
     }
 
-    /// <summary>
-    /// Errores de validación del Cliente (Customer).
-    /// </summary>
+
+
+
     public static class Customer {
         public static string FirstNameCannotBeEmpty(Guid customerId)
             => $"El nombre del Cliente con ID: {customerId} no puede estar vacío.";
@@ -192,9 +192,9 @@ public static class DomainErrors {
     }
 
 
-    /// <summary>
-    /// Errores de validación del Value Object Money.
-    /// </summary>
+
+
+
     public static class MoneyErrors {
         public static string AmountCannotBeNegative(decimal amount)
             => $"El monto de dinero no puede ser negativo. Monto recibido: {amount}";
@@ -230,9 +230,9 @@ public static class DomainErrors {
             => $"No se pueden comparar montos con monedas diferentes: {currency1} y {currency2}";
     }
 
-    /// <summary>
-    /// Errores de validación del Value Object Address.
-    /// </summary>
+
+
+
     public static class AddressErrors {
         public static string StreetCannotBeEmpty()
             => "La calle de la Dirección no puede estar vacía.";
@@ -253,9 +253,9 @@ public static class DomainErrors {
             => "La Dirección no puede ser nula.";
     }
 
-    /// <summary>
-    /// Errores de validación del Value Object Email.
-    /// </summary>
+
+
+
     public static class EmailErrors {
         public static string CannotBeEmpty()
             => "El correo electrónico no puede estar vacío.";
@@ -267,9 +267,9 @@ public static class DomainErrors {
             => $"El correo electrónico '{email}' tiene un formato inválido.";
     }
 
-    /// <summary>
-    /// Errores de validación de Value Objects de ID.
-    /// </summary>
+
+
+
     public static class IdErrors {
         public static string OrderIdCannotBeEmpty()
             => "El OrderId no puede ser un GUID vacío.";

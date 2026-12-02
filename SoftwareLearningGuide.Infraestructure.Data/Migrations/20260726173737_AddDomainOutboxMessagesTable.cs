@@ -3,9 +3,9 @@
 #nullable disable
 
 namespace SoftwareLearningGuide.Infraestructure.Data.Migrations {
-    /// <inheritdoc />
+
     public partial class AddDomainOutboxMessagesTable : Migration {
-        /// <inheritdoc />
+
         protected override void Up(MigrationBuilder migrationBuilder) {
             migrationBuilder.DropTable(
                 name: "OutboxMessage");
@@ -36,7 +36,7 @@ namespace SoftwareLearningGuide.Infraestructure.Data.Migrations {
                 columns: new[] { "ProcessedOnUtc", "CreatedOnUtc" });
         }
 
-        /// <inheritdoc />
+
         protected override void Down(MigrationBuilder migrationBuilder) {
             migrationBuilder.DropTable(
                 name: "DomainOutboxMessages");

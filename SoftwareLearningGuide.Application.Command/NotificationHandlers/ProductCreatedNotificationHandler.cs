@@ -5,10 +5,10 @@ using SoftwareLearningGuide.Core.Business.DomainEvents;
 
 namespace SoftwareLearningGuide.Application.Command.NotificationHandlers;
 
-/// <summary>
-/// Handler de MediatR que escucha el Domain Event ProductCreatedDomainEvent
-/// y registra un Integration Event en la tabla Outbox.
-/// </summary>
+
+
+
+
 public sealed class ProductCreatedNotificationHandler : INotificationHandler<ProductCreatedDomainEvent> {
     private readonly IOutboxWriter _outboxWriter;
 

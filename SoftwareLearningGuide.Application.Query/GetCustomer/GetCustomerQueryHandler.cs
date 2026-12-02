@@ -6,10 +6,10 @@ using System.Data;
 
 namespace SoftwareLearningGuide.Application.Query.GetCustomer;
 
-/// <summary>
-/// Handler de MediatR para GetCustomerQuery.
-/// Usa Dapper para lectura directa contra la base de datos.
-/// </summary>
+
+
+
+
 public sealed class GetCustomerQueryHandler : IRequestHandler<GetCustomerQuery, Result<GetCustomerQueryResponse>> {
     private readonly IDbConnection _connection;
 

@@ -1,8 +1,8 @@
 namespace SoftwareLearningGuide.Application.Query.GetCustomer;
 
-/// <summary>
-/// DTO de lectura para Customer.
-/// </summary>
+
+
+
 public sealed record CustomerDto {
     public Guid Id { get; init; }
     public string FirstName { get; init; } = string.Empty;

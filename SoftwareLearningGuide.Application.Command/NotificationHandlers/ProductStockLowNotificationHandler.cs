@@ -5,11 +5,11 @@ using SoftwareLearningGuide.Core.Business.DomainEvents;
 
 namespace SoftwareLearningGuide.Application.Command.NotificationHandlers;
 
-/// <summary>
-/// Handler de MediatR que escucha el Domain Event ProductStockLowDomainEvent
-/// y registra un Integration Event en la tabla DomainOutboxMessages.
-/// Ideal para alertas de reaprovisionamiento automatizado.
-/// </summary>
+
+
+
+
+
 public sealed class ProductStockLowNotificationHandler : INotificationHandler<ProductStockLowDomainEvent> {
     private readonly IOutboxWriter _outboxWriter;
 

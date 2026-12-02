@@ -3,11 +3,11 @@ using SoftwareLearningGuide.Core.Business.Exceptions;
 
 namespace SoftwareLearningGuide.Core.Business.ValueObjects;
 
-/// <summary>
-/// Value Object que representa una cantidad de dinero con moneda.
-/// Garantiza que nunca se realicen operaciones con monedas incompatibles.
-/// Inmutable por diseño (record).
-/// </summary>
+
+
+
+
+
 public record Money {
     private const decimal MinAmount = 0;
 
@@ -28,9 +28,9 @@ public record Money {
         Currency = currency.ToUpperInvariant();
     }
 
-    /// <summary>
-    /// Crea una instancia de Money con validación.
-    /// </summary>
+
+
+
     public static Result<Money> Create(decimal amount, string currency) {
         try {
             return Result<Money>.Success(new Money(amount, currency));
@@ -40,14 +40,14 @@ public record Money {
         }
     }
 
-    /// <summary>
-    /// Crea una instancia de Money con valor cero en USD.
-    /// </summary>
+
+
+
     public static Money Zero(string currency = "USD") => new(0, currency);
 
-    /// <summary>
-    /// Crea una instancia de Money con valor cero en la moneda especificada.
-    /// </summary>
+
+
+
     public static Result<Money> ZeroIn(string currency) {
         try {
             return Result<Money>.Success(new(0, currency));
@@ -57,9 +57,9 @@ public record Money {
         }
     }
 
-    /// <summary>
-    /// Suma dos monedas. Devuelve Failure si las monedas son diferentes.
-    /// </summary>
+
+
+
     public Result<Money> Add(Money other) {
         if (other == null)
             return Result<Money>.Failure(DomainErrors.MoneyErrors.OtherMoneyCannotBeNull());
@@ -76,9 +76,9 @@ public record Money {
         }
     }
 
-    /// <summary>
-    /// Resta dos monedas. Devuelve Failure si las monedas son diferentes.
-    /// </summary>
+
+
+
     public Result<Money> Subtract(Money other) {
         if (other == null)
             return Result<Money>.Failure(DomainErrors.MoneyErrors.OtherMoneyCannotBeNull());
@@ -100,9 +100,9 @@ public record Money {
         }
     }
 
-    /// <summary>
-    /// Multiplica la cantidad de dinero por un factor.
-    /// </summary>
+
+
+
     public Result<Money> Multiply(decimal factor) {
         if (factor < 0)
             return Result<Money>.Failure(DomainErrors.MoneyErrors.MultiplyFactorCannotBeNegative(factor));
@@ -115,9 +115,9 @@ public record Money {
         }
     }
 
-    /// <summary>
-    /// Divide la cantidad de dinero por un divisor.
-    /// </summary>
+
+
+
     public Result<Money> Divide(decimal divisor) {
         if (divisor == 0)
             return Result<Money>.Failure(DomainErrors.MoneyErrors.CannotDivideByZero());
@@ -133,9 +133,9 @@ public record Money {
         }
     }
 
-    /// <summary>
-    /// Compara si dos monedas son iguales (mismo monto y moneda).
-    /// </summary>
+
+
+
     public bool IsEqual(Money other) {
         if (other == null)
             return false;
@@ -143,9 +143,9 @@ public record Money {
         return Amount == other.Amount && Currency == other.Currency;
     }
 
-    /// <summary>
-    /// Compara si este monto es mayor que otro. Devuelve Failure si las monedas son diferentes.
-    /// </summary>
+
+
+
     public Result<bool> IsGreaterThan(Money other) {
         if (other == null)
             return Result<bool>.Failure(DomainErrors.MoneyErrors.OtherMoneyCannotBeNull());
@@ -157,9 +157,9 @@ public record Money {
         return Result<bool>.Success(Amount > other.Amount);
     }
 
-    /// <summary>
-    /// Compara si este monto es menor que otro. Devuelve Failure si las monedas son diferentes.
-    /// </summary>
+
+
+
     public Result<bool> IsLessThan(Money other) {
         if (other == null)
             return Result<bool>.Failure(DomainErrors.MoneyErrors.OtherMoneyCannotBeNull());
@@ -171,9 +171,9 @@ public record Money {
         return Result<bool>.Success(Amount < other.Amount);
     }
 
-    /// <summary>
-    /// Compara si este monto es mayor o igual a otro.
-    /// </summary>
+
+
+
     public Result<bool> IsGreaterThanOrEqual(Money other) {
         if (other == null)
             return Result<bool>.Failure(DomainErrors.MoneyErrors.OtherMoneyCannotBeNull());

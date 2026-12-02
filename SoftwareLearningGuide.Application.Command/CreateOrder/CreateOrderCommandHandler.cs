@@ -7,11 +7,11 @@ using SoftwareLearningGuide.Core.Business.ValueObjects;
 
 namespace SoftwareLearningGuide.Application.Command.CreateOrder;
 
-/// <summary>
-/// Handler de MediatR para CreateOrderCommand.
-/// Valida reglas de negocio del dominio antes de persistir a través del repository.
-/// Usa IUnitOfWork para garantizar que toda la operación se persista en una única transacción.
-/// </summary>
+
+
+
+
+
 public sealed class CreateOrderCommandHandler : IRequestHandler<CreateOrderCommand, Result<Guid>> {
     private readonly IOrderWriteRepository _orderRepository;
     private readonly ICustomerWriteRepository _customerRepository;
