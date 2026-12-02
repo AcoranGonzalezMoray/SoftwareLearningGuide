@@ -11,11 +11,11 @@ using SoftwareLearningGuide.Application.Query.GetProduct;
 
 namespace SoftwareLearningGuide.Api.Controllers.ProductControllerExample;
 
-/// <summary>
-/// Controller de Products que demuestra CQRS con MediatR.
-/// El controller NO conoce los handlers: solo despacha queries/commands
-/// y MediatR resuelve automaticamente el handler correspondiente.
-/// </summary>
+
+
+
+
+
 [ApiController]
 [ApiVersion("1.0")]
 [Authorize(Policy = CognitoPolicies.RequireNormalRole)]
@@ -30,10 +30,10 @@ public class ProductController : ControllerBase {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
-    /// <summary>
-    /// GET api/v1/product
-    /// Obtiene todos los productos usando GetAllProductsQuery (Dapper, lectura).
-    /// </summary>
+
+
+
+
     [HttpGet]
     [FeatureGate(FeatureToggleNames.FT_ENABLE_PRODUCT_LIST)]
     [ProducesResponseType(typeof(GetAllProductsQueryResponse), StatusCodes.Status200OK)]
@@ -57,10 +57,10 @@ public class ProductController : ControllerBase {
         }
     }
 
-    /// <summary>
-    /// GET api/v1/product/{id}
-    /// Obtiene un producto por su ID usando GetProductQuery (Dapper, lectura).
-    /// </summary>
+
+
+
+
     [HttpGet("{id:guid}")]
     [FeatureGate(FeatureToggleNames.FT_ENABLE_PRODUCT_RETRIEVAL)]
     [ProducesResponseType(typeof(GetProductQueryResponse), StatusCodes.Status200OK)]
@@ -89,10 +89,10 @@ public class ProductController : ControllerBase {
         }
     }
 
-    /// <summary>
-    /// POST api/v1/product
-    /// Crea un nuevo producto usando CreateProductCommand (EF Core, escritura).
-    /// </summary>
+
+
+
+
     [HttpPost]
     [FeatureGate(FeatureToggleNames.FT_ENABLE_PRODUCT_CREATION)]
     [ProducesResponseType(typeof(object), StatusCodes.Status201Created)]

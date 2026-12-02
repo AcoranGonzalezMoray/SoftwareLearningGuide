@@ -3,11 +3,11 @@ using SoftwareLearningGuide.Core.Business.Exceptions;
 
 namespace SoftwareLearningGuide.Core.Business.ValueObjects;
 
-/// <summary>
-/// Value Object que representa una dirección de envío.
-/// Garantiza que todos los campos requeridos estén presentes y sean válidos.
-/// Inmutable por diseño (record).
-/// </summary>
+
+
+
+
+
 public record Address {
     public string Street { get; }
     public string City { get; }
@@ -38,9 +38,9 @@ public record Address {
         Country = country.Trim();
     }
 
-    /// <summary>
-    /// Crea una instancia de Address con validación.
-    /// </summary>
+
+
+
     public static Result<Address> Create(string street, string city, string state, string postalCode, string country) {
         try {
             return Result<Address>.Success(new Address(street, city, state, postalCode, country));

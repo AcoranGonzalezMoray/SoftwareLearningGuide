@@ -1,8 +1,8 @@
 namespace SoftwareLearningGuide.Core.Business.DomainEvents;
 
-/// <summary>
-/// Evento de dominio que se publica cuando se crea un nuevo Product.
-/// </summary>
+
+
+
 public sealed record ProductCreatedDomainEvent : IDomainEvent {
     public Guid EventId { get; init; } = Guid.NewGuid();
     public DateTime OccurredOn { get; init; } = DateTime.UtcNow;

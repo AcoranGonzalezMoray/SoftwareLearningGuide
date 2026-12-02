@@ -5,9 +5,9 @@ using SoftwareLearningGuide.Core.Business.ValueObjects;
 
 namespace SoftwareLearningGuide.Infraestructure.Data.Configurations;
 
-/// <summary>
-/// Configuración de EF para la entidad Product.
-/// </summary>
+
+
+
 public class ProductConfiguration : IEntityTypeConfiguration<Product> {
     public void Configure(EntityTypeBuilder<Product> builder) {
         builder.ToTable("Products");

@@ -6,11 +6,11 @@ using SoftwareLearningGuide.Core.Business.ValueObjects;
 
 namespace SoftwareLearningGuide.Application.Command.CreateProduct;
 
-/// <summary>
-/// Handler de MediatR para CreateProductCommand.
-/// Valida reglas de negocio del dominio antes de persistir a traves del repository.
-/// Usa IUnitOfWork para garantizar que toda la operación se persista en una única transacción.
-/// </summary>
+
+
+
+
+
 public sealed class CreateProductCommandHandler : IRequestHandler<CreateProductCommand, Result<Guid>> {
     private readonly IProductWriteRepository _repository;
     private readonly IUnitOfWork _unitOfWork;

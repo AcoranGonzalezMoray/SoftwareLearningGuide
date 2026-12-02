@@ -3,10 +3,10 @@ using SoftwareLearningGuide.Contracts.IntegrationEvents;
 
 namespace SoftwareLearningGuide.Consumer.Consumers;
 
-/// <summary>
-/// Consumer de MassTransit que procesa el evento ProductStockLowIntegrationEvent.
-/// Ideal para alertas de reaprovisionamiento automatizado.
-/// </summary>
+
+
+
+
 public sealed class ProductStockLowConsumer : IConsumer<ProductStockLowEvent> {
     private readonly ILogger<ProductStockLowConsumer> _logger;
 

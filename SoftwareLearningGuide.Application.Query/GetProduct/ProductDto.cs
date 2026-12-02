@@ -1,8 +1,8 @@
 namespace SoftwareLearningGuide.Application.Query.GetProduct;
 
-/// <summary>
-/// DTO de lectura para Product. Proyecta los datos necesarios para la capa de presentacion.
-/// </summary>
+
+
+
 public sealed record ProductDto {
     public Guid Id { get; init; }
     public string Name { get; init; } = string.Empty;

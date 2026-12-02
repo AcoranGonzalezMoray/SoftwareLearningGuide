@@ -6,11 +6,11 @@ using SoftwareLearningGuide.Infraestructure.Data.Context;
 
 namespace SoftwareLearningGuide.Infraestructure.Data.Repositories;
 
-/// <summary>
-/// Implementación concreta de IUnitOfWork.
-/// Envuelve el ApplicationDbContext y garantiza que todas las operaciones
-/// de repositorio se persistan en una única transacción SQL.
-/// </summary>
+
+
+
+
+
 public sealed class UnitOfWork : IUnitOfWork {
     private readonly ApplicationDbContext _context;
     private readonly IMediator _mediator;
@@ -22,11 +22,11 @@ public sealed class UnitOfWork : IUnitOfWork {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
-    /// <summary>
-    /// Persiste todos los cambios acumulados en el contexto actual.
-    /// Despacha los Domain Events antes de SaveChangesAsync para que cualquier Integration Event
-    /// generado por los handlers se incluya como fila en DomainOutboxMessages dentro de la misma transacción.
-    /// </summary>
+
+
+
+
+
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default) {
         await DispatchDomainEventsAsync(cancellationToken);
 

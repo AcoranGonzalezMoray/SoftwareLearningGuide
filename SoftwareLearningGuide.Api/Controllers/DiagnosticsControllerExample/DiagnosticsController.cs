@@ -9,9 +9,9 @@ using System.Reflection;
 
 namespace SoftwareLearningGuide.Api.Controllers.DiagnosticsControllerExample;
 
-/// <summary>
-/// Controller de diagnóstico para inspeccionar feature toggles y configuración en runtime.
-/// </summary>
+
+
+
 [ApiController]
 [ApiVersion("1.0")]
 [Authorize(Policy = CognitoPolicies.RequireAdminRole)]
@@ -26,11 +26,11 @@ public class DiagnosticsController : ControllerBase {
         _featureManager = featureManager ?? throw new ArgumentNullException(nameof(featureManager));
     }
 
-    /// <summary>
-    /// GET api/v1/diagnostics/feature-toggles?name=customer
-    /// Devuelve las feature toggles registradas, su valor actual y de qué provider proviene.
-    /// El parámetro opcional "name" filtra por contiene.
-    /// </summary>
+
+
+
+
+
     [HttpGet("feature-toggles")]
     [ProducesResponseType(typeof(IEnumerable<FeatureToggleInfo>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetFeatureToggles([FromQuery] string? name = null) {
@@ -47,11 +47,11 @@ public class DiagnosticsController : ControllerBase {
         return Ok(toggles.OrderBy(toggle => toggle.Name));
     }
 
-    /// <summary>
-    /// GET api/v1/diagnostics/configuration?key=FeatureManagement
-    /// Devuelve la configuración con valor y de qué provider proviene.
-    /// El parámetro opcional "key" filtra por contiene.
-    /// </summary>
+
+
+
+
+
     [HttpGet("configuration")]
     [ProducesResponseType(typeof(IEnumerable<ConfigurationEntryInfo>), StatusCodes.Status200OK)]
     public IActionResult GetConfiguration([FromQuery] string? key = null) {

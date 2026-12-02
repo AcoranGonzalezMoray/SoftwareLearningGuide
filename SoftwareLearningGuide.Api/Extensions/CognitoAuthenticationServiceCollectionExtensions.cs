@@ -19,9 +19,9 @@ namespace SoftwareLearningGuide.Api.Extensions {
         public static IServiceCollection AddCognitoAuthentication(this IServiceCollection services, IConfiguration configuration) {
             var cognitoOptions = configuration.GetCognitoOptions();
 
-            // Se registran SIEMPRE los servicios de autenticación/autorización:
-            // Program.cs llama a UseAuthentication()/UseAuthorization() de forma incondicional
-            // y el middleware necesita estos servicios registrados o la app no arranca.
+
+
+
             services.AddAuthorization();
 
             if (!cognitoOptions.Enabled || string.IsNullOrEmpty(cognitoOptions.UserPoolId) || string.IsNullOrEmpty(cognitoOptions.ClientId))
@@ -60,9 +60,9 @@ namespace SoftwareLearningGuide.Api.Extensions {
             return services;
         }
 
-        // Cognito emite dos tipos de token: el access token lleva el claim "client_id"
-        // (no "aud"), mientras que el id token lleva "aud". Aceptamos ambos validando
-        // que cualquiera de ellos coincida con el ClientId configurado.
+
+
+
         private static bool ValidateCognitoAudience(IEnumerable<string> audiences, SecurityToken securityToken, TokenValidationParameters validationParameters) {
             var clientId = securityToken switch {
                 JwtSecurityToken jwt => jwt.Claims.FirstOrDefault(claim => claim.Type == "client_id")?.Value,

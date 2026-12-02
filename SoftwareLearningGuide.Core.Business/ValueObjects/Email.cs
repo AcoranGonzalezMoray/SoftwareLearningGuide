@@ -4,11 +4,11 @@ using SoftwareLearningGuide.Core.Business.Errors;
 using SoftwareLearningGuide.Core.Business.Exceptions;
 using System.Text.RegularExpressions;
 
-/// <summary>
-/// Value Object que representa un correo electrónico.
-/// Valida el formato del email según especificación RFC 5322 simplificada.
-/// Inmutable por diseño (record).
-/// </summary>
+
+
+
+
+
 public record Email {
     private const int MaxLength = 254;
 
@@ -33,9 +33,9 @@ public record Email {
         Value = trimmedEmail;
     }
 
-    /// <summary>
-    /// Crea una instancia de Email con validación.
-    /// </summary>
+
+
+
     public static Result<Email> Create(string value) {
         try {
             return Result<Email>.Success(new Email(value));

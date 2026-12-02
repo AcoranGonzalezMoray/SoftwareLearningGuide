@@ -6,10 +6,10 @@ using SoftwareLearningGuide.Core.Business.ValueObjects;
 
 namespace SoftwareLearningGuide.Application.Command.CreateCustomer;
 
-/// <summary>
-/// Handler de MediatR para CreateCustomerCommand.
-/// Usa IUnitOfWork para garantizar que toda la operación se persista en una única transacción.
-/// </summary>
+
+
+
+
 public sealed class CreateCustomerCommandHandler : IRequestHandler<CreateCustomerCommand, Result<Guid>> {
     private readonly ICustomerWriteRepository _repository;
     private readonly IUnitOfWork _unitOfWork;

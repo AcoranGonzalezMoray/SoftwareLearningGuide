@@ -10,10 +10,10 @@ using System.Text.Json.Serialization;
 
 namespace SoftwareLearningGuide.Api.Controllers.TokenControllerExample;
 
-/// <summary>
-/// Controller de ayuda para obtener un access token de Cognito con usuario y contraseña
-/// compatible con OAuth2 Password Flow de Swagger.
-/// </summary>
+
+
+
+
 [ApiController]
 [ApiVersion("1.0")]
 [Route("api/v{version:apiVersion}/[controller]")]
@@ -24,10 +24,10 @@ public class TokenController : ControllerBase {
         _cloudProvidersOptions = cloudProvidersOptions ?? throw new ArgumentNullException(nameof(cloudProvidersOptions));
     }
 
-    /// <summary>
-    /// POST api/v1/token
-    /// Intercambia usuario/contraseña por un access token de Cognito.
-    /// </summary>
+
+
+
+
     [HttpPost]
     [Consumes("application/x-www-form-urlencoded")] // Requisito de OAuth2
     [ProducesResponseType(typeof(OAuth2TokenResponse), StatusCodes.Status200OK)]
@@ -62,7 +62,7 @@ public class TokenController : ControllerBase {
                 }
             }, cancellationToken);
 
-            // OAuth2 requiere access_token, token_type y expires_in
+
             return Ok(new OAuth2TokenResponse(
                 AccessToken: response.AuthenticationResult.AccessToken,
                 TokenType: "Bearer",

@@ -5,11 +5,11 @@ using SoftwareLearningGuide.Core.Business.DomainEvents;
 
 namespace SoftwareLearningGuide.Application.Command.NotificationHandlers;
 
-/// <summary>
-/// Handler de MediatR que escucha el Domain Event OrderCancelledDomainEvent
-/// y registra un Integration Event en la tabla DomainOutboxMessages.
-/// El OutboxProcessor se encarga de publicarlo a RabbitMQ.
-/// </summary>
+
+
+
+
+
 public sealed class OrderCancelledNotificationHandler : INotificationHandler<OrderCancelledDomainEvent> {
     private readonly IOutboxWriter _outboxWriter;
 

@@ -3,9 +3,9 @@ using SoftwareLearningGuide.Core.Business.Exceptions;
 
 namespace SoftwareLearningGuide.Application.Command.CreateCustomer;
 
-/// <summary>
-/// Command para crear un nuevo Customer.
-/// </summary>
+
+
+
 public sealed record CreateCustomerCommand : IRequest<Result<Guid>> {
     public string FirstName { get; init; } = string.Empty;
     public string LastName { get; init; } = string.Empty;

@@ -1,7 +1,7 @@
 <h1 align="center">Software Learning Guide</h1>
 
 <p align="center">
-  <em>Proyecto educativo para aprender y practicar conceptos modernos de desarrollo en <strong>.NET 10</strong></em>
+  <em>Educational project to learn and practice modern development concepts in <strong>.NET 10</strong></em>
 </p>
 
 <p align="center">
@@ -29,304 +29,304 @@
 </p>
 
 <p align="center">
-  <a href="docs/README.en.md">
-    <img src="https://img.shields.io/badge/English-EN-blue?style=for-the-badge&labelColor=FFD700&color=0066CC" alt="English">
+  <a href="README.es.md">
+    <img src="https://img.shields.io/badge/Espa%C3%B1ol-ES-blue?style=for-the-badge&labelColor=FFD700&color=0066CC" alt="Spanish">
   </a>
-  <a href="https://acorangonzalezmoray.github.io/SoftwareLearningGuide/#/README">
-    <img src="https://img.shields.io/badge/Documentacion-Web-4ECDC4?style=for-the-badge&logo=gitbook&logoColor=white" alt="Documentacion Web">
+  <a href="https://acorangonzalezmoray.github.io/SoftwareLearningGuide/#/README.en">
+    <img src="https://img.shields.io/badge/Web-Documentation-4ECDC4?style=for-the-badge&logo=gitbook&logoColor=white" alt="Web Documentation">
   </a>
 </p>
 
-> **📖 Para una mejor experiencia de lectura, consulta la [documentacion interactiva en la web](https://acorangonzalezmoray.github.io/SoftwareLearningGuide/#/README) con diagramas Mermaid, busqueda y navegacion mejorada.**
+> **📖 For a better reading experience, check out the [interactive web documentation](https://acorangonzalezmoray.github.io/SoftwareLearningGuide/#/README.en) with Mermaid diagrams, search, and improved navigation.**
 
 ---
 
-## Que aprenderas
+## What You'll Learn
 
-| Area | Conceptos Clave | Badge |
-|------|-----------------|-------|
-| **Arquitectura** | Clean Architecture, Vertical Slicing, SOLID, Dependency Inversion | `Architecture` |
-| **Dominio (DDD)** | Value Objects, Entidades, Agregados, Domain Events, DomainErrors | `DDD` |
-| **Patron Result\<T\>** | Manejo funcional de errores sin excepciones, composicion | `Result Pattern` |
-| **CQRS** | Separacion Command/Query con MediatR, Handlers, Pipeline Behaviors | `CQRS` |
-| **Unit of Work** | Transaccionalidad, atomicidad, despacho de eventos | `UoW` |
-| **Eventos** | Domain Events, Integration Events, Notification Handlers | `Events` |
-| **Transactional Outbox** | Patron Outbox con MassTransit + RabbitMQ, Workers | `Outbox` |
-| **Resiliencia** | Retry, Circuit Breaker, Timeout en MassTransit | `Resilience` |
-| **Persistencia** | EF Core (escritura), Dapper (lectura), Value Objects en DB | `Data` |
-| **APIs REST** | Controladores, versionado, documentacion OpenAPI, streaming | `API` |
-| **Observabilidad** | Trazas distribuidas, metricas, logging estructurado, scopes | `Observability` |
-| **Feature Flags** | Feature Toggles con Microsoft.FeatureManagement y Flagsmith | `Feature Mgmt` |
-| **Cloud Providers** | AWS, MiniStack (emulador local), SSM Parameter Store, proveedores de configuracion | `Cloud Providers` |
-| **Infraestructura** | Docker, Aspire Dashboard, RabbitMQ, SQL Server | `Infra` |
-
----
-
-## Documentacion
-
-### Para Aprender Sobre...
-
-| Tema | Ubicacion | Descripcion |
-|------|-----------|-------------|
-| **Domain-Driven Design (DDD)** | [`README.DDD.md`](docs/SoftwareLearningGuide.Core.Business/README.DDD.md) | Value Objects, Entidades, Agregados, ejemplos practicos |
-| **Domain Events** | [`README.EventSourcing.md`](docs/SoftwareLearningGuide.Core.Business/README.EventSourcing.md) | Eventos de dominio, MediatR, Notification Handlers, Integration Events |
-| **Transactional Outbox** | [`README.OutboxPattern.md`](docs/SoftwareLearningGuide.OutboxProcessor/README.OutboxPattern.md) | Outbox Pattern con MassTransit + RabbitMQ, atomicidad, Workers |
-| **Resiliencia** | [`README.Resilience.md`](docs/SoftwareLearningGuide.OutboxProcessor/README.Resilience.md) | Retry, Circuit Breaker, Timeout en el pipeline de MassTransit |
-| **Patron Result\<T\>** | [`README.ResultPattern.md`](docs/SoftwareLearningGuide.Core.Business/README.ResultPattern.md) | Manejo de errores funcional, composicion, mejores practicas |
-| **DomainErrors** | [`README.Errors.md`](docs/SoftwareLearningGuide.Core.Business/README.Errors.md) | Catalogo centralizado de errores con contexto de entidad e ID |
-| **CQRS con MediatR** | [`README.CQRS.md`](docs/SoftwareLearningGuide.Application/README.CQRS.md) | Commands, Queries, Handlers, patron Mediator |
-| **Unit of Work** | [`README.UnitOfWork.md`](docs/SoftwareLearningGuide.Infraestructure/README.UnitOfWork.md) | Transaccionalidad, atomicidad, patron Unit of Work |
-| **Entity Framework Core** | [`README.EntityFramework.md`](docs/SoftwareLearningGuide.Infraestructure.Data/README.EntityFramework.md) | DbContext, configuraciones, Value Objects, Owned Types |
-| **Dapper** | [`README.Dapper.md`](docs/SoftwareLearningGuide.Application.Query/README.Dapper.md) | SQL directo, CommandDefinition, mapeo de resultados |
-| **Middleware** | [`README.Middleware.md`](docs/SoftwareLearningGuide.Api/README.Middleware.md) | Global Exception Handling, scopes de logging, pipeline HTTP |
-| **Construccion de APIs** | [`README.Api.md`](docs/SoftwareLearningGuide.Api/README.Api.md) | Conceptos de API REST, versionado, OpenAPI |
-| **Observability** | [`README.Observability.md`](docs/SoftwareLearningGuide.Api/README.Observability.md) | Los 3 pilares: trazas, metricas, logs, scopes, exportadores |
-| **Feature Management** | [`README.FeatureManagement.md`](docs/SoftwareLearningGuide.Api/README.FeatureManagement.md) | Feature Toggles, Feature Flags, Microsoft.FeatureManagement, Flagsmith |
-| **Vertical Slicing** | [`README.VerticalSlicing.md`](docs/SoftwareLearningGuide.Application/README.VerticalSlicing.md) | Organizacion por features, slices autonomos, Open/Closed en la practica |
-| **Clean Architecture** | [`README.CleanArchitecture.md`](docs/SoftwareLearningGuide.Api/README.CleanArchitecture.md) | Capas, regla de dependencias, Ports & Adapters, independencia tecnologica |
-
-#### Patrones de Diseno
-
-| Patron | Ubicacion | Descripcion |
-|--------|-----------|-------------|
-| **SOLID** | [`README.Pattern.SOLID.md`](docs/SoftwareLearningGuide.Application/README.Pattern.SOLID.md) | Los 5 principios SOLID con ejemplos concretos del proyecto |
-| **Factory** | [`README.Pattern.Factory.md`](docs/SoftwareLearningGuide.Application/README.Pattern.Factory.md) | Static Factory Method en Value Objects y Agregados |
-| **Builder** | [`README.Pattern.Builder.md`](docs/SoftwareLearningGuide.Application/README.Pattern.Builder.md) | Builder fluido para tests, Commands complejos y records con `with` |
-| **Repository** | [`README.Pattern.Repository.md`](docs/SoftwareLearningGuide.Application/README.Pattern.Repository.md) | Abstraccion de acceso a datos, repositorios de escritura vs lectura |
-| **Mediator** | [`README.Pattern.Mediator.md`](docs/SoftwareLearningGuide.Application/README.Pattern.Mediator.md) | MediatR: Send vs Publish, Pipeline Behaviors, descubrimiento automatico |
-
-#### Referentes de Tests
-
-| Concepto | Ubicacion | Descripcion |
-|----------|-----------|-------------|
-| **TDD** | [`README.TDD.md`](docs/tests/README.TDD.md) | Ciclo Red-Green-Refactor, buenas practicas de testing |
-| **TestContainers** | [`README.TestContainer.md`](docs/tests/README.TestContainer.md) | Contenedores Docker desechables para tests de integracion |
-| **Respawn** | [`README.Respawn.md`](docs/tests/README.Respawn.md) | Reseteo automatico de base de datos entre tests |
-| **Response Fixture** | [`README.ResponseFixture.md`](docs/tests/README.ResponseFixture.md) | Archivos JSON con respuestas esperadas para asserts |
-
-#### Proveedores en la Nube
-
-| Tema | Ubicacion | Descripcion |
-|------|-----------|-------------|
-| **AWS (General)** | [`README.AWS.md`](docs/softwareLearningApplication/README.AWS.md) | Que es AWS, regiones, modelo de precios, catalogo de servicios con precios y comandos CLI |
-| **MiniStack (Local AWS)** | [`README.Ministack.md`](docs/softwareLearningApplication/README.Ministack.md) | Emulador local gratuito de AWS (60+ servicios), como funciona y su implementacion en este proyecto |
-| **Terraform (IaC)** | [`README.Terraform.md`](docs/softwareLearningApplication/README.Terraform.md) | Infraestructura como codigo con Terraform: VPC, ECR, EKS. Emulacion local con MiniStack y despliegue real en AWS |
-| **Helm (Kubernetes)** | [`README.Helm.md`](docs/softwareLearningApplication/README.Helm.md) | Gestion de paquetes para Kubernetes: los 3 charts (API, OutboxProcessor, Consumer), instalacion, operaciones diarias |
-| **Despliegue completo** | [`README.Deploy.md`](docs/softwareLearningApplication/README.Deploy.md) | Guia completa de despliegue: IaC con Terraform, Helm, flujo emulado con MiniStack, despliegue real en AWS |
+| Area | Key Concepts | Badge |
+|------|--------------|-------|
+| **Architecture** | Clean Architecture, Vertical Slicing, SOLID, Dependency Inversion | `Architecture` |
+| **Domain (DDD)** | Value Objects, Entities, Aggregates, Domain Events, DomainErrors | `DDD` |
+| **Result\<T\> Pattern** | Functional error handling without exceptions, composition | `Result Pattern` |
+| **CQRS** | Command/Query separation with MediatR, Handlers, Pipeline Behaviors | `CQRS` |
+| **Unit of Work** | Transactionality, atomicity, event dispatching | `UoW` |
+| **Events** | Domain Events, Integration Events, Notification Handlers | `Events` |
+| **Transactional Outbox** | Outbox Pattern with MassTransit + RabbitMQ, Workers | `Outbox` |
+| **Resilience** | Retry, Circuit Breaker, Timeout in MassTransit | `Resilience` |
+| **Persistence** | EF Core (write), Dapper (read), Value Objects in DB | `Data` |
+| **REST APIs** | Controllers, versioning, OpenAPI documentation, streaming | `API` |
+| **Observability** | Distributed tracing, metrics, structured logging, scopes | `Observability` |
+| **Feature Flags** | Feature Toggles with Microsoft.FeatureManagement and Flagsmith | `Feature Mgmt` |
+| **Cloud Providers** | AWS, MiniStack (local emulator), SSM Parameter Store, configuration providers | `Cloud Providers` |
+| **Infrastructure** | Docker, Aspire Dashboard, RabbitMQ, SQL Server | `Infra` |
 
 ---
 
-## Inicio Rapido
+## Documentation
 
-### Requisitos Previos
+### To Learn About...
 
-- **.NET 10 SDK** o superior
-- **Docker Desktop** (para servicios de observabilidad y SQL Server)
-- **Visual Studio 2026** (recomendado) o VS Code
+| Topic | Location | Description |
+|-------|----------|-------------|
+| **Domain-Driven Design (DDD)** | [`README.DDD.en.md`](docs/SoftwareLearningGuide.Core.Business/README.DDD.en.md) | Value Objects, Entities, Aggregates, practical examples |
+| **Domain Events** | [`README.EventSourcing.en.md`](docs/SoftwareLearningGuide.Core.Business/README.EventSourcing.en.md) | Domain events, MediatR, Notification Handlers, Integration Events |
+| **Transactional Outbox** | [`README.OutboxPattern.en.md`](docs/SoftwareLearningGuide.OutboxProcessor/README.OutboxPattern.en.md) | Outbox Pattern with MassTransit + RabbitMQ, atomicity, Workers |
+| **Resilience** | [`README.Resilience.en.md`](docs/SoftwareLearningGuide.OutboxProcessor/README.Resilience.en.md) | Retry, Circuit Breaker, Timeout in the MassTransit pipeline |
+| **Result\<T\> Pattern** | [`README.ResultPattern.en.md`](docs/SoftwareLearningGuide.Core.Business/README.ResultPattern.en.md) | Functional error handling, composition, best practices |
+| **DomainErrors** | [`README.Errors.en.md`](docs/SoftwareLearningGuide.Core.Business/README.Errors.en.md) | Centralized error catalog with entity context and ID |
+| **CQRS with MediatR** | [`README.CQRS.en.md`](docs/SoftwareLearningGuide.Application/README.CQRS.en.md) | Commands, Queries, Handlers, Mediator pattern |
+| **Unit of Work** | [`README.UnitOfWork.en.md`](docs/SoftwareLearningGuide.Infraestructure/README.UnitOfWork.en.md) | Transactionality, atomicity, Unit of Work pattern |
+| **Entity Framework Core** | [`README.EntityFramework.en.md`](docs/SoftwareLearningGuide.Infraestructure.Data/README.EntityFramework.en.md) | DbContext, configurations, Value Objects, Owned Types |
+| **Dapper** | [`README.Dapper.en.md`](docs/SoftwareLearningGuide.Application.Query/README.Dapper.en.md) | Direct SQL, CommandDefinition, result mapping |
+| **Middleware** | [`README.Middleware.en.md`](docs/SoftwareLearningGuide.Api/README.Middleware.en.md) | Global Exception Handling, logging scopes, HTTP pipeline |
+| **Building APIs** | [`README.Api.en.md`](docs/SoftwareLearningGuide.Api/README.Api.en.md) | REST API concepts, versioning, OpenAPI |
+| **Observability** | [`README.Observability.en.md`](docs/SoftwareLearningGuide.Api/README.Observability.en.md) | The 3 pillars: traces, metrics, logs, scopes, exporters |
+| **Feature Management** | [`README.FeatureManagement.en.md`](docs/SoftwareLearningGuide.Api/README.FeatureManagement.en.md) | Feature Toggles, Feature Flags, Microsoft.FeatureManagement, Flagsmith |
+| **Vertical Slicing** | [`README.VerticalSlicing.en.md`](docs/SoftwareLearningGuide.Application/README.VerticalSlicing.en.md) | Organization by features, autonomous slices, Open/Closed in practice |
+| **Clean Architecture** | [`README.CleanArchitecture.en.md`](docs/SoftwareLearningGuide.Api/README.CleanArchitecture.en.md) | Layers, dependency rule, Ports & Adapters, technology independence |
 
-### Servicios Utilizados
+#### Design Patterns
 
-| Servicio | Provider | Rol en el proyecto |
-|----------|----------|--------------------|
-| **SQL Server 2022** | Docker (`sqlserver-slg`) | Base de datos principal de la API y del OutboxProcessor |
-| **RabbitMQ** | Docker (`rabbitmq-slg`) | Broker de mensajes principal: publicacion y consumo de Integration Events |
-| **MiniStack** | Docker (`ministack-slg`) | Emulador local de AWS (SSM, SNS, SQS, ...) en `localhost:4566` |
-| **Redis** | Docker (`redis-slg`) | Backend de persistencia de MiniStack |
-| **Aspire Dashboard** | Docker | Observabilidad: recoleccion de trazas/metricas (OTLP) |
+| Pattern | Location | Description |
+|---------|----------|-------------|
+| **SOLID** | [`README.Pattern.SOLID.en.md`](docs/SoftwareLearningGuide.Application/README.Pattern.SOLID.en.md) | The 5 SOLID principles with concrete project examples |
+| **Factory** | [`README.Pattern.Factory.en.md`](docs/SoftwareLearningGuide.Application/README.Pattern.Factory.en.md) | Static Factory Method in Value Objects and Aggregates |
+| **Builder** | [`README.Pattern.Builder.en.md`](docs/SoftwareLearningGuide.Application/README.Pattern.Builder.en.md) | Fluent Builder for tests, complex Commands, and records with `with` |
+| **Repository** | [`README.Pattern.Repository.en.md`](docs/SoftwareLearningGuide.Application/README.Pattern.Repository.en.md) | Data access abstraction, write vs read repositories |
+| **Mediator** | [`README.Pattern.Mediator.en.md`](docs/SoftwareLearningGuide.Application/README.Pattern.Mediator.en.md) | MediatR: Send vs Publish, Pipeline Behaviors, automatic discovery |
+
+#### Testing References
+
+| Concept | Location | Description |
+|---------|----------|-------------|
+| **TDD** | [`README.TDD.en.md`](docs/tests/README.TDD.en.md) | Red-Green-Refactor cycle, testing best practices |
+| **TestContainers** | [`README.TestContainer.en.md`](docs/tests/README.TestContainer.en.md) | Disposable Docker containers for integration tests |
+| **Respawn** | [`README.Respawn.en.md`](docs/tests/README.Respawn.en.md) | Automatic database reset between tests |
+| **Response Fixture** | [`README.ResponseFixture.en.md`](docs/tests/README.ResponseFixture.en.md) | JSON files with expected responses for assertions |
+
+#### Cloud Providers
+
+| Topic | Location | Description |
+|-------|----------|-------------|
+| **AWS (General)** | [`README.AWS.en.md`](docs/softwareLearningApplication/README.AWS.en.md) | What AWS is, regions, pricing model, service catalog with prices and CLI commands |
+| **MiniStack (Local AWS)** | [`README.Ministack.en.md`](docs/softwareLearningApplication/README.Ministack.en.md) | Free local AWS emulator (60+ services), how it works and its implementation in this project |
+| **Terraform (IaC)** | [`README.Terraform.en.md`](docs/softwareLearningApplication/README.Terraform.en.md) | Infrastructure as Code with Terraform: VPC, ECR, EKS. Local emulation with MiniStack and real AWS deployment |
+| **Helm (Kubernetes)** | [`README.Helm.en.md`](docs/softwareLearningApplication/README.Helm.en.md) | Kubernetes package management: the 3 charts (API, OutboxProcessor, Consumer), installation, daily operations |
+| **Full Deployment** | [`README.Deploy.en.md`](docs/softwareLearningApplication/README.Deploy.en.md) | Complete deployment guide: IaC with Terraform, Helm, emulated flow with MiniStack, real AWS deployment |
+
+---
+
+## Quick Start
+
+### Prerequisites
+
+- **.NET 10 SDK** or higher
+- **Docker Desktop** (for observability services and SQL Server)
+- **Visual Studio 2026** (recommended) or VS Code
+
+### Services Used
+
+| Service | Provider | Role in the project |
+|---------|----------|---------------------|
+| **SQL Server 2022** | Docker (`sqlserver-slg`) | Main database for the API and the OutboxProcessor |
+| **RabbitMQ** | Docker (`rabbitmq-slg`) | Primary message broker: publishing and consuming Integration Events |
+| **MiniStack** | Docker (`ministack-slg`) | Local AWS emulator (SSM, SNS, SQS, ...) at `localhost:4566` |
+| **Redis** | Docker (`redis-slg`) | MiniStack persistence backend |
+| **Aspire Dashboard** | Docker | Observability: traces/metrics collection (OTLP) |
 | **Flagsmith + PostgreSQL** | Docker (`flagsmith` + `flagsmith-postgres`) | Feature Management (feature flags) |
-| **SSM Parameter Store** | AWS (via MiniStack) | Configuracion centralizada de las 3 aplicaciones |
-| **SNS** | AWS (via MiniStack) | Topicos donde el OutboxProcessor publica los Integration Events (ademas de RabbitMQ) |
-| **SQS** | AWS (via MiniStack) | Colas suscritas a los topicos SNS que consume el Consumer |
-| **Cognito** | AWS (via MiniStack) | User Pool con usuarios/grupos (`admin`, `normal`) que emite los JWT que la API valida (autenticacion + RBAC) |
+| **SSM Parameter Store** | AWS (via MiniStack) | Centralized configuration for the 3 applications |
+| **SNS** | AWS (via MiniStack) | Topics where the OutboxProcessor publishes Integration Events (in addition to RabbitMQ) |
+| **SQS** | AWS (via MiniStack) | Queues subscribed to the SNS topics that the Consumer listens to |
+| **Cognito** | AWS (via MiniStack) | User Pool with users/groups (`admin`, `normal`) that issues the JWTs the API validates (authentication + RBAC) |
 
-### Ejecutar la API
+### Run the API
 
-El proyecto contiene **tres aplicaciones** que se ejecutan independientemente:
+The project contains **three applications** that run independently:
 
-#### 1. API Principal (`SoftwareLearningGuide.Api`)
+#### 1. Main API (`SoftwareLearningGuide.Api`)
 
 ```bash
-# Ejecuta la API REST
+# Run the REST API
 dotnet run --project SoftwareLearningGuide.Api
 
-# O desde la carpeta del proyecto
+# Or from the project folder
 cd SoftwareLearningGuide.Api
 dotnet run
 
-# O desde Visual Studio: F5
+# Or from Visual Studio: F5
 ```
 
-> **Puertos:** `http://localhost:5089` (HTTP) | `https://localhost:7033` (HTTPS)
+> **Ports:** `http://localhost:5089` (HTTP) | `https://localhost:7033` (HTTPS)
 
 #### 2. Outbox Processor (`SoftwareLearningGuide.OutboxProcessor`)
 
-Worker Service que lee la tabla OutboxMessage y publica eventos a **RabbitMQ** y a **SNS/SQS (AWS)**. No contiene logica de consumo - solo publica.
+Worker Service that reads the OutboxMessage table and publishes events to **RabbitMQ** and **SNS/SQS (AWS)**. It contains no consumption logic - it only publishes.
 
 ```bash
-# Ejecuta el Outbox Processor
+# Run the Outbox Processor
 dotnet run --project SoftwareLearningGuide.OutboxProcessor
 
-# O desde la carpeta del proyecto
+# Or from the project folder
 cd SoftwareLearningGuide.OutboxProcessor
 dotnet run
 ```
 
-> **Requiere:** SQL Server, RabbitMQ y MiniStack ejecutandose (`docker-compose up -d`)
+> **Requires:** SQL Server, RabbitMQ and MiniStack running (`docker-compose up -d`)
 
 #### 3. Consumer (`SoftwareLearningGuide.Consumer`)
 
-Worker Service que escucha colas de **RabbitMQ** y de **SNS/SQS (AWS)** y procesa los Integration Events publicados por el OutboxProcessor.
+Worker Service that listens to **RabbitMQ** queues and **SNS/SQS (AWS)** queues and processes the Integration Events published by the OutboxProcessor.
 
 ```bash
-# Ejecuta el Consumer
+# Run the Consumer
 dotnet run --project SoftwareLearningGuide.Consumer
 
-# O desde la carpeta del proyecto
+# Or from the project folder
 cd SoftwareLearningGuide.Consumer
 dotnet run
 ```
 
-> **Requiere:** RabbitMQ y MiniStack ejecutandose (`docker-compose up -d`)
+> **Requires:** RabbitMQ and MiniStack running (`docker-compose up -d`)
 
-#### Endpoints Disponibles
+#### Available Endpoints
 
-**API Principal (`localhost:5089`):**
+**Main API (`localhost:5089`):**
 
-| Metodo | Endpoint | Descripcion |
+| Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/v1.0/order` | Obtener todas las ordenes |
-| GET | `/api/v1.0/order/{id}` | Obtener orden por GUID |
-| POST | `/api/v1.0/order` | Crear una orden |
-| GET | `/api/v1.0/product` | Obtener todos los productos |
-| GET | `/api/v1.0/product/{id}` | Obtener producto por GUID |
-| POST | `/api/v1.0/product` | Crear un producto |
-| GET | `/api/v1.0/customer` | Obtener todos los clientes |
-| GET | `/api/v1.0/customer/{id}` | Obtener cliente por GUID |
-| POST | `/api/v1.0/customer` | Crear un cliente |
-| GET | `/api/v1.0/weatherforecast` | Pronostico del clima (v1) |
-| GET | `/api/v2.0/weatherforecast` | Pronostico del clima (v2, con metricas) |
-| GET | `/api/v2.0/apirest` | Listar items (con filtro y paginacion) |
-| GET | `/api/v2.0/apirest/{id}` | Obtener item por ID |
-| POST | `/api/v2.0/apirest` | Crear item |
-| PUT | `/api/v2.0/apirest/{id}` | Reemplazar item (actualizacion completa) |
-| PATCH | `/api/v2.0/apirest/{id}` | Actualizar item (parcial) |
-| DELETE | `/api/v2.0/apirest/{id}` | Eliminar item |
-| POST | `/api/v2.0/apirest/upload` | Subir archivo (multipart, max 10MB) |
-| GET | `/api/v2.0/apirest/stream` | Streaming de items (IAsyncEnumerable) |
-| GET | `/api/v2.0/apirest/headers` | Leer header X-Request-ID |
-| GET | `/api/v2.0/apirest/forbidden` | Ejemplo respuesta 403 |
-| GET | `/api/v2.0/apirest/unauthorized` | Ejemplo respuesta 401 |
-| GET | `/api/v2.0/apirest/problem` | Ejemplo respuesta 500 (ProblemDetails) |
+| GET | `/api/v1.0/order` | Get all orders |
+| GET | `/api/v1.0/order/{id}` | Get order by GUID |
+| POST | `/api/v1.0/order` | Create an order |
+| GET | `/api/v1.0/product` | Get all products |
+| GET | `/api/v1.0/product/{id}` | Get product by GUID |
+| POST | `/api/v1.0/product` | Create a product |
+| GET | `/api/v1.0/customer` | Get all customers |
+| GET | `/api/v1.0/customer/{id}` | Get customer by GUID |
+| POST | `/api/v1.0/customer` | Create a customer |
+| GET | `/api/v1.0/weatherforecast` | Weather forecast (v1) |
+| GET | `/api/v2.0/weatherforecast` | Weather forecast (v2, with metrics) |
+| GET | `/api/v2.0/apirest` | List items (with filter and pagination) |
+| GET | `/api/v2.0/apirest/{id}` | Get item by ID |
+| POST | `/api/v2.0/apirest` | Create item |
+| PUT | `/api/v2.0/apirest/{id}` | Replace item (full update) |
+| PATCH | `/api/v2.0/apirest/{id}` | Update item (partial) |
+| DELETE | `/api/v2.0/apirest/{id}` | Delete item |
+| POST | `/api/v2.0/apirest/upload` | Upload file (multipart, max 10MB) |
+| GET | `/api/v2.0/apirest/stream` | Stream items (IAsyncEnumerable) |
+| GET | `/api/v2.0/apirest/headers` | Read header X-Request-ID |
+| GET | `/api/v2.0/apirest/forbidden` | Example 403 response |
+| GET | `/api/v2.0/apirest/unauthorized` | Example 401 response |
+| GET | `/api/v2.0/apirest/problem` | Example 500 response (ProblemDetails) |
 
-**Documentacion:**
+**Documentation:**
 - **Scalar:** `https://localhost:7033/scalar/v1`
 - **Swagger UI:** `https://localhost:7033/swagger`
 - **OpenAPI Spec:** `https://localhost:7033/openapi/v1.json`
 
-> **Nota:** Los controllers de Order, Product y Customer estan protegidos por Feature Flags. En modo Development todos estan habilitados.
+> **Note:** Order, Product, and Customer controllers are protected by Feature Flags. In Development mode all are enabled.
 >
-> **Autenticacion (Cognito):** los endpoints de Order, Product, Customer (`RequireNormalRole`: roles `normal`/`admin`) y Diagnostics (`RequireAdminRole`: solo `admin`) requieren un **JWT** de Cognito en el header `Authorization: Bearer <token>`. Sin token → `401`; rol insuficiente → `403`. Usuarios de prueba (seed de `cognito-init.sh`): `admin@test.com` / `Test1234!` (admin) y `user@test.com` / `Test1234!` (normal). Puedes obtener un token con `POST /api/v1/token` (user/password) o con el boton **Authorize** de Swagger. Detalles en [README.Ministack.md](docs/softwareLearningApplication/README.Ministack.md#autenticación-con-cognito-jwt-y-rbac).
+> **Authentication (Cognito):** the Order, Product, Customer endpoints (`RequireNormalRole`: roles `normal`/`admin`) and Diagnostics (`RequireAdminRole`: `admin` only) require a Cognito **JWT** in the `Authorization: Bearer <token>` header. No token → `401`; insufficient role → `403`. Test users (seeded by `cognito-init.sh`): `admin@test.com` / `Test1234!` (admin) and `user@test.com` / `Test1234!` (normal). You can get a token with `POST /api/v1/token` (username/password) or with the **Authorize** button in Swagger. Details in [README.Ministack.en.md](docs/softwareLearningApplication/README.Ministack.en.md#authentication-with-cognito-jwt-and-rbac).
 
 ---
 
 ## Docker Compose
 
-El stack actual incluye:
+The current stack includes:
 
-- **Aspire Dashboard** - Panel de control para observabilidad de .NET
-- **SQL Server 2022** - Base de datos para la aplicacion
-- **Flagsmith** - Servicio de gestion de feature flags
-- **PostgreSQL** - Base de datos de Flagsmith
-- **RabbitMQ** - Message broker para integracion entre servicios
+- **Aspire Dashboard** - .NET observability control panel
+- **SQL Server 2022** - Application database
+- **Flagsmith** - Feature flags management service
+- **PostgreSQL** - Flagsmith database
+- **RabbitMQ** - Message broker for service integration
 
-### Servicios Disponibles
+### Available Services
 
-| Servicio | URL | Puerto | Descripcion |
-|----------|-----|--------|-------------|
-| **Aspire Dashboard** | http://localhost:18888 | 18888 | Panel de trazas, metricas y logs |
-| **OTEL Collector (gRPC)** | localhost:4317 | 4317 | Recibe telemetria de la app |
-| **SQL Server** | localhost,1433 | 1433 | Base de datos SoftwareLearningGuide |
-| **Flagsmith** | http://localhost:8000 | 8000 | Panel de feature flags |
-| **PostgreSQL** | localhost:5432 | 5432 | Base de datos de Flagsmith |
+| Service | URL | Port | Description |
+|---------|-----|------|-------------|
+| **Aspire Dashboard** | http://localhost:18888 | 18888 | Traces, metrics, and logs panel |
+| **OTEL Collector (gRPC)** | localhost:4317 | 4317 | Receives telemetry from the app |
+| **SQL Server** | localhost,1433 | 1433 | SoftwareLearningGuide database |
+| **Flagsmith** | http://localhost:8000 | 8000 | Feature flags panel |
+| **PostgreSQL** | localhost:5432 | 5432 | Flagsmith database |
 | **RabbitMQ** | localhost:5672 | 5672 | Message broker (AMQP) |
-| **RabbitMQ Management** | http://localhost:15672 | 15672 | UI de administracion de RabbitMQ (guest/guest) |
+| **RabbitMQ Management** | http://localhost:15672 | 15672 | RabbitMQ administration UI (guest/guest) |
 
-### Comandos Utiles
+### Useful Commands
 
 ```bash
-# Levantar el stack
+# Start the stack
 docker-compose up -d
 
-# Ver logs
+# View logs
 docker-compose logs -f aspire-dashboard
 
-# Detener el stack
+# Stop the stack
 docker-compose down
 
-# Ver estado de servicios
+# View service status
 docker-compose ps
 
-# Conectar a SQL Server (desde la app)
+# Connect to SQL Server (from the app)
 # ConnectionString: Server=localhost,1433;Database=SoftwareLearningGuide;User Id=sa;Password=YourStrong!Passw0rd;TrustServerCertificate=True;
 ```
 
 ---
 
-## Objetivos de Aprendizaje
+## Learning Objectives
 
-- Entender arquitectura REST con versionado
-- Implementar Domain-Driven Design con Value Objects y Agregados
-- Implementar Domain Events para desacoplamiento total en el dominio
-- Usar el patron Transactional Outbox para atomicidad entre base de datos y mensajeria
-- Usar el patron Result\<T\> para manejo de errores funcional
-- Centralizar errores de dominio con DomainErrors para mensajes descriptivos y consistentes
-- Implementar CQRS con MediatR para separar lecturas y escrituras
-- Aplicar el patron Unit of Work para transaccionalidad y atomicidad en escrituras
-- Usar Dapper para queries de lectura directa contra la base de datos
-- Usar Entity Framework Core para commands con tracking y relaciones
-- Implementar observabilidad moderna con OpenTelemetry (trazas, metricas, logs)
-- Usar logging estructurado y scopes para correlacion de requests
-- Exponer metricas personalizadas de negocio
-- Documentar APIs con OpenAPI/Swagger
-- Containerizar aplicaciones .NET con Docker
-- Monitorear aplicaciones en produccion
-- Gestionar feature toggles y flags con Microsoft.FeatureManagement y Flagsmith
+- Understand REST architecture with versioning
+- Implement Domain-Driven Design with Value Objects and Aggregates
+- Implement Domain Events for total decoupling in the domain
+- Use the Transactional Outbox pattern for database and messaging atomicity
+- Use the Result\<T\> pattern for functional error handling
+- Centralize domain errors with DomainErrors for descriptive and consistent messages
+- Implement CQRS with MediatR to separate reads and writes
+- Apply the Unit of Work pattern for transactionality and atomicity in writes
+- Use Dapper for direct read queries against the database
+- Use Entity Framework Core for commands with tracking and relationships
+- Implement modern observability with OpenTelemetry (traces, metrics, logs)
+- Use structured logging and scopes for request correlation
+- Expose custom business metrics
+- Document APIs with OpenAPI/Swagger
+- Containerize .NET applications with Docker
+- Monitor applications in production
+- Manage feature toggles and flags with Microsoft.FeatureManagement and Flagsmith
 
 ---
 
-## Estructura de Carpetas
+## Folder Structure
 
 ```
 SoftwareLearningGuide/
 ├── .github/workflows/                              # GitHub Actions (CI/CD)
-├── docs/                                           # Documentacion (Docsify: README.md / README.en.md + guias por proyecto)
+├── docs/                                           # Documentation (Docsify: README.md / README.en.md + per-project guides)
 ├── deploy/                                             # IaC (Terraform) + Helm charts + scripts
-│   ├── README.Deploy.md                                # Guia de despliegue (IaC + Helm)
+│   ├── README.Deploy.md                                # Deployment guide (IaC + Helm)
 │   ├── IaC/                                            # Terraform (VPC, ECR, EKS)
-│   ├── helm/                                           # Charts Helm (API, OutboxProcessor, Consumer)
-│   └── scripts/                                        # Scripts de utilidad
-├── SoftwareLearningGuide.slnx                      # Solucion
-├── docker-compose.yml                              # Stack: Aspire + SQL Server + Flagsmith + RabbitMQ + Ministack + Redis
+│   ├── helm/                                           # Helm charts (API, OutboxProcessor, Consumer)
+│   └── scripts/                                        # Utility scripts
+├── SoftwareLearningGuide.slnx                      # Solution
+├── docker-compose.yml                              # Stack: Aspire + SQL Server + Flagsmith + RabbitMQ + MiniStack + Redis
 │
-├── SoftwareLearningGuide.Core.Business/            # Capa de Dominio (DDD)
-│   ├── Exceptions/                                 # Result<T> y Result (patron Result)
-│   ├── Errors/                                     # DomainErrors: catalogo centralizado de errores
+├── SoftwareLearningGuide.Core.Business/            # Domain Layer (DDD)
+│   ├── Exceptions/                                 # Result<T> and Result (Result pattern)
+│   ├── Errors/                                     # DomainErrors: centralized error catalog
 │   ├── ValueObjects/                               # Money, Email, Address, OrderId, ProductId, CustomerId, OrderLineId
 │   ├── Entities/                                   # Product, Customer, OrderLine
-│   ├── Aggregates/                                 # Order (raiz del agregado), OrderStatus
+│   ├── Aggregates/                                 # Order (aggregate root), OrderStatus
 │   └── DomainEvents/                               # ProduceEvents, ProductCreatedDomainEvent, OrderCreatedDomainEvent, etc.
 │
-├── SoftwareLearningGuide.Application/              # Capa de Aplicacion: contratos compartidos
+├── SoftwareLearningGuide.Application/              # Application Layer: shared contracts
 │   └── Ports/                                      # IBaseRepository, IOrderWriteRepository, IProductWriteRepository, ICustomerWriteRepository, IUnitOfWork
 │
-├── SoftwareLearningGuide.Application.Command/      # Commands (EF Core, escritura)
+├── SoftwareLearningGuide.Application.Command/      # Commands (EF Core, write)
 │   ├── CreateProduct/                              # CreateProductCommand + Handler
 │   ├── CreateOrder/                                # CreateOrderCommand + Handler
 │   ├── CreateCustomer/                             # CreateCustomerCommand + Handler
 │   ├── NotificationHandlers/                       # ProductCreatedNotificationHandler, OrderCreatedNotificationHandler, etc.
 │   └── Ports/                                      # IOutboxWriter
 │
-├── SoftwareLearningGuide.Application.Query/        # Queries (Dapper, lectura)
+├── SoftwareLearningGuide.Application.Query/        # Queries (Dapper, read)
 │   ├── GetProduct/                                 # GetProductQuery + Handler
 │   ├── GetOrder/                                   # GetOrderQuery + Handler
 │   ├── GetCustomer/                                # GetCustomerQuery + Handler
@@ -334,81 +334,81 @@ SoftwareLearningGuide/
 │   ├── GetAllOrders/                               # GetAllOrdersQuery + Handler
 │   └── GetAllCustomer/                             # GetAllCustomersQuery + Handler
 │
-├── SoftwareLearningGuide.Contracts/                # Contratos compartidos de integracion (eventos)
+├── SoftwareLearningGuide.Contracts/                # Shared integration contracts (events)
 │   └── Events/                                     # ProductCreatedEvent, OrderCreatedEvent, CustomerCreatedEvent, etc.
 │
-├── SoftwareLearningGuide.Infraestructure/          # Capa de Infraestructura
+├── SoftwareLearningGuide.Infraestructure/          # Infrastructure Layer
 │   ├── Repositories/                               # BaseRepository, OrderWriteRepository, ProductWriteRepository, CustomerWriteRepository, UnitOfWork
 │   ├── Services/                                   # OutboxWriter
-│   └── Dependencies.cs                             # Registro de DI
+│   └── Dependencies.cs                             # DI registration
 │
 ├── SoftwareLearningGuide.Infraestructure.Data/     # EF Core, DbContext
 │   ├── Context/                                    # ApplicationDbContext
 │   ├── Configurations/                             # OrderConfiguration, ProductConfiguration, etc.
 │   ├── Entities/                                   # OutboxMessageEntity
-│   └── Migrations/                                 # Migraciones de EF Core
+│   └── Migrations/                                 # EF Core migrations
 │
-├── SoftwareLearningGuide.Api/                      # API REST ASP.NET Core
-│   ├── Controllers/                                # Subcarpeta por feature: ProductControllerExample/ProductController.cs, etc.
+├── SoftwareLearningGuide.Api/                      # ASP.NET Core REST API
+│   ├── Controllers/                                # One subfolder per feature: ProductControllerExample/ProductController.cs, etc.
 │   ├── Extensions/                                 # OpenTelemetry, ApiVersioning, CognitoAuth, Options, ConfigurationBuilder
 │   ├── FeatureToggles/                             # FeatureToggles, FeatureManagementConfigurationProvider
 │   ├── Middlewares/                                # GlobalExceptionMiddleware
-│   ├── Metrics/                                    # OrderMetrics (metricas de negocio)
+│   ├── Metrics/                                    # OrderMetrics (business metrics)
 │   ├── Options/                                    # DatabaseOptions, OpenTelemetryOptions, AwsConfigurationOptions, etc.
 │   ├── Startup/                                    # CqrsStartup, DbConnectionsStartup, ReporitoriesStartup, MetricsStartup
 │   ├── Program.cs                                  # Entry point
-│   ├── appsettings.json                            # Configuracion base (valores vacios)
-│   └── appsettings.Development.json                # Configuracion de desarrollo (valores reales)
+│   ├── appsettings.json                            # Base configuration (empty values)
+│   └── appsettings.Development.json                # Development configuration (real values)
 │
 ├── SoftwareLearningGuide.OutboxProcessor/          # Worker Service: Outbox → RabbitMQ (MassTransit)
-│   ├── Buses/                                      # IAwsMessageBus (segundo bus SQS/SNS)
+│   ├── Buses/                                      # IAwsMessageBus (second SQS/SNS bus)
 │   ├── DTOs/                                       # SelectOutboxMessage
 │   ├── Extensions/                                 # AWS Message Bus, OpenTelemetry, Options, ConfigurationBuilder
 │   ├── Options/                                    # DatabaseOptions, MessageBrokerOptions, ResilienceOptions, etc.
 │   ├── Workers/                                    # CustomOutboxProcessorWorker
-│   └── Program.cs                                  # Entry point (solo publica)
+│   └── Program.cs                                  # Entry point (publish only)
 │
 ├── SoftwareLearningGuide.Consumer/                 # Worker Service: RabbitMQ → Business Logic (MassTransit)
-│   ├── Buses/                                      # IAwsMessageBus (segundo bus SQS/SNS)
+│   ├── Buses/                                      # IAwsMessageBus (second SQS/SNS bus)
 │   ├── Consumers/                                  # ProductCreatedConsumer, OrderCreatedConsumer, etc.
 │   ├── Extensions/                                 # AWS Message Bus, OpenTelemetry, Options, ConfigurationBuilder
-│   ├── Metrics/                                    # ConsumerMetrics (metricas de consumo)
+│   ├── Metrics/                                    # ConsumerMetrics (consumption metrics)
 │   ├── Options/                                    # MessageBrokerOptions, OpenTelemetryOptions, AwsConfigurationOptions, etc.
-│   └── Program.cs                                  # Entry point (solo consume)
+│   └── Program.cs                                  # Entry point (consume only)
 │
 └── tests/                                          # Tests (NUnit + Testcontainers)
-    ├── SoftwareLearningGuide.Core.Business.Test/   # Unitarios del dominio
-    ├── SoftwareLearningGuide.Application.Command.Test/  # Unitarios de Command Handlers
-    ├── SoftwareLearningGuide.Application.Query.Test/    # Unitarios de Query Handlers (Dapper)
-    ├── SoftwareLearningGuide.Infraestructure.Test/      # Repositorios, OutboxWriter
+    ├── SoftwareLearningGuide.Core.Business.Test/   # Domain unit tests
+    ├── SoftwareLearningGuide.Application.Command.Test/  # Command Handler unit tests
+    ├── SoftwareLearningGuide.Application.Query.Test/    # Query Handler unit tests (Dapper)
+    ├── SoftwareLearningGuide.Infraestructure.Test/      # Repositories, OutboxWriter
     ├── SoftwareLearningGuide.Api.Test/                  # Controller + E2E
-    └── SoftwareLearningGuide.Helper.Test/               # Builders y fixtures compartidos
+    └── SoftwareLearningGuide.Helper.Test/               # Shared builders and fixtures
 ```
 
 ---
 
-## Flujo Completo: API → Outbox → Consumer (Caso Crear Producto)
+## Complete Flow: API → Outbox → Consumer (Create Product Case)
 
-Esta seccion explica como interactuan los 3 artefactos del sistema cuando un cliente crea un producto. Es el ejemplo practico que integra todos los patrones del proyecto.
+This section explains how the 3 system artifacts interact when a client creates a product. It's the practical example that integrates all project patterns.
 
-### Los 3 Artefactos
+### The 3 Artifacts
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │  1. API (SoftwareLearningGuide.Api)                             │
-│     Recibe HTTP, valida, persiste, genera eventos               │
+│     Receives HTTP, validates, persists, generates events        │
 ├─────────────────────────────────────────────────────────────────┤
 │  2. OutboxProcessor (SoftwareLearningGuide.OutboxProcessor)     │
-│     Lee tabla OutboxMessage, publica a RabbitMQ                 │
+│     Reads OutboxMessage table, publishes to RabbitMQ            │
 ├─────────────────────────────────────────────────────────────────┤
 │  3. Consumer (SoftwareLearningGuide.Consumer)                   │
-│     Escucha RabbitMQ, ejecuta logica de negocio externa         │
+│     Listens to RabbitMQ, executes external business logic       │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-### Paso 1: El cliente envia POST /api/v1/product
+### Step 1: Client sends POST /api/v1/product
 
-El request llega al `ProductController`, que despacha un `CreateProductCommand` via MediatR:
+The request arrives at `ProductController`, which dispatches a `CreateProductCommand` via MediatR:
 
 ```
 POST /api/v1/product
@@ -426,13 +426,13 @@ IMediator.Send(CreateProductCommand)
 CreateProductCommandHandler.Handle()
 ```
 
-### Paso 2: El Command Handler crea el dominio
+### Step 2: The Command Handler creates the domain
 
-El handler crea la entidad `Product` que **hereda de `ProduceEvents`**, validando reglas de negocio y disparando un domain event:
+The handler creates the `Product` entity which **inherits from `ProduceEvents`**, validating business rules and triggering a domain event:
 
 ```csharp
-// Los constructores de Product, Money y ProductId son privados:
-// la creacion pasa por factories que devuelven Result
+// The constructors of Product, Money and ProductId are private:
+// creation goes through factories that return Result
 var productId = ProductId.Create();
 
 var priceResult = Money.Create(request.Price, request.Currency);
@@ -448,92 +448,92 @@ var productResult = Product.Create(
 
 if (!productResult.IsSuccess)
     return Result<Guid>.Failure(productResult.Error!);
-// Product.Create internamente ejecuta:
+// Product.Create internally executes:
 //   AddDomainEvent(new ProductCreatedDomainEvent { ProductId, Name, Price, Currency })
-// El evento queda en memoria dentro de la lista _domainEvents
+// The event remains in memory within the _domainEvents list
 ```
 
-### Paso 3: UnitOfWork persiste todo atomicamente
+### Step 3: UnitOfWork persists everything atomically
 
-El handler llama a `_unitOfWork.SaveChangesAsync()` que hace dos cosas:
+The handler calls `_unitOfWork.SaveChangesAsync()` which does two things:
 
 ```
 unitOfWork.SaveChangesAsync()
     │
     ├── 1. DispatchDomainEventsAsync()
     │      │
-    │      ├── Busca entidades ProduceEvents con eventos pendientes
-    │      │   └── Encuentra Product con ProductCreatedDomainEvent
+    │      ├── Looks for ProduceEvents entities with pending events
+    │      │   └── Finds Product with ProductCreatedDomainEvent
     │      │
     │      ├── IMediator.Publish(ProductCreatedDomainEvent)
     │      │   └── ProductCreatedNotificationHandler.Handle()
     │      │       │
-    │      │       └── Crea ProductCreatedIntegrationEvent
+    │      │       └── Creates ProductCreatedIntegrationEvent
     │      │           └── IPublishEndpoint.Publish(integrationEvent)
-    │      │               └── MassTransit escribe en OutboxMessage
-    │      │                   (EN LA MISMA TRANSACCION SQL)
+    │      │               └── MassTransit writes to OutboxMessage
+    │      │                   (IN THE SAME SQL TRANSACTION)
     │      │
-    │      └── ClearDomainEvents() ← Limpia para no re-procesar
+    │      └── ClearDomainEvents() ← Clears so they are not reprocessed
     │
     └── 2. _context.SaveChangesAsync()
            │
            ├── INSERT INTO Products (...) VALUES (...)
            └── INSERT INTO OutboxMessage (...) VALUES (...)
-           └── COMMIT ← ATOMICO: producto + mensaje juntos
+           └── COMMIT ← ATOMIC: product + message together
 ```
 
-**Clave:** El producto y el mensaje de outbox se guardan en la **misma transaccion SQL**. Si algo falla, no se guarda el producto y no se genera el mensaje.
+**Key:** The product and outbox message are saved in the **same SQL transaction**. If something fails, the product is not saved and no message is generated.
 
-### Paso 4: OutboxProcessor publica a RabbitMQ y SQS/SNS
+### Step 4: OutboxProcessor publishes to RabbitMQ and SNS/SQS
 
-El `OutboxProcessor` es un Worker Service que revisa la tabla `OutboxMessage` cada 5 segundos:
+The `OutboxProcessor` is a Worker Service that checks the `OutboxMessage` table every 5 seconds:
 
 ```
-OutboxProcessor (cada 5 segundos)
+OutboxProcessor (every 5 seconds)
     │
     ├── SELECT * FROM OutboxMessage WHERE Sent IS NULL
-    │   └── Encuentra el registro con ProductCreatedIntegrationEvent
+    │   └── Finds the record with ProductCreatedIntegrationEvent
     │
-    ├── MassTransit lee el body del mensaje
+    ├── MassTransit reads the message body
     │
-    ├── Publica a RabbitMQ
+    ├── Publishes to RabbitMQ
     │   └── Exchange: ProductCreatedIntegrationEvent
-    │       └── Cola: product-created
+    │       └── Queue: product-created
     │
-    ├── Publica a SNS/SQS (si AWS esta habilitado)
-    │   └── Topic SNS: ProductCreatedIntegrationEvent
-    │       └── Cola SQS: suscrita al topic
+    ├── Publishes to SNS/SQS (if AWS is enabled)
+    │   └── SNS Topic: ProductCreatedIntegrationEvent
+    │       └── SQS Queue: subscribed to the topic
     │
     └── UPDATE OutboxMessage SET Sent = GETUTCDATE()
-        (o DELETE, segun configuracion)
+        (or DELETE, depending on configuration)
 ```
 
-**Nota:** Si RabbitMQ esta caido, el OutboxProcessor reintenta automaticamente cuando el broker se recupera. No se pierden mensajes. Ademas, si AWS esta habilitado en la configuracion, el mismo mensaje se publica tambien a SNS/SQS a traves de un segundo bus de MassTransit.
+**Note:** If RabbitMQ is down, the OutboxProcessor automatically retries when the broker recovers. No messages are lost. Additionally, if AWS is enabled in the configuration, the same message is also published to SNS/SQS through a second MassTransit bus.
 
-### Paso 5: Consumer procesa el evento
+### Step 5: Consumer processes the event
 
-El `ProductCreatedConsumer` en el servicio Consumer escucha la cola `product-created`:
+The `ProductCreatedConsumer` in the Consumer service listens to the `product-created` queue:
 
 ```
-Consumer (escucha RabbitMQ)
+Consumer (listens to RabbitMQ)
     │
     └── ProductCreatedConsumer.Handle()
         │
-        ├── Recibe ProductCreatedIntegrationEvent:
+        ├── Receives ProductCreatedIntegrationEvent:
         │   { ProductId: "...", Name: "Laptop", Price: 1200, Currency: "USD" }
         │
-        ├── Log de confirmacion
+        ├── Confirmation log
         │
-        └── Logica de negocio externa (ejemplo):
-            ├── Enviar email de bienvenida al catalogo
-            ├── Actualizar cache de productos
-            └── Notificar a sistema de inventario
+        └── External business logic (example):
+            ├── Send welcome email to the catalog
+            ├── Update product cache
+            └── Notify inventory system
 ```
 
-### Diagrama Visual Completo
+### Complete Visual Diagram
 
 ```
-   Cliente                    API                    SQL Server            RabbitMQ              AWS SNS/SQS           Consumer
+   Client                    API                    SQL Server            RabbitMQ              AWS SNS/SQS           Consumer
       │                         │                         │                    │                     │                     │
       │  POST /api/v1/product   │                         │                    │                     │                     │
       │─────────────────────────│                         │                    │                     │                     │
@@ -564,48 +564,48 @@ Consumer (escucha RabbitMQ)
       │  201 Created            │                         │                    │                     │                     │
       │◄────────────────────────│                         │                    │                     │                     │
       │                         │                         │                    │                     │                     │
-      │                         │OutboxProcessor (cada 5s)│                    │                     │                     │
+      │                         │OutboxProcessor (each 5s)│                    │                     │                     │
       │                         │  SELECT FROM OutboxMsg  │                    │                     │                     │
       │                         │────────────────────────►│                    │                     │                     │
       │                         │                         │                    │                     │                     │
-      │                         │  Publica a RabbitMQ     │                    │                     │                     │
+      │                         │  Publishes to RabbitMQ  │                    │                     │                     │
       │                         │────────────────────────────────────────────-►│                     │                     │
       │                         │                         │                    │                     │                     │
-      │                         │  Publica a SNS/SQS      │                    │                     │                     │
+      │                         │  Publishes to SNS/SQS   │                    │                     │                     │
       │                         │──────────────────────────────────────────────────────────────────► │                     │
       │                         │                         │                    │                     │                     │
       │                         │  UPDATE Sent = NOW()    │                    │                     │                     │
       │                         │────────────────────────►│                    │                     │                     │
-      │                         │                         │                    │                     │Cola product-created │
-      │                         │                         │                    │                     │  Consume mensaje    │
+      │                         │                         │                    │                     │Queue product-created│
+      │                         │                         │                    │                     │  Consumes message   │
       │                         │                         │                    │─────────────────────────────────────────► │
       │                         │                         │                    │                     │                     │
       │                         │                         │                    │                     │                     │ ProductCreatedConsumer
-      │                         │                         │                    │                     │                     │ Log + logica externa
+      │                         │                         │                    │                     │                     │ Log + external logic
 ```
 
-### Que sucede si algo falla?
+### What happens if something fails?
 
-| Escenario | Resultado |
-|-----------|-----------|
-| Validacion falla en Product | No se crea nada, respuesta 400 con error |
-| SQL Server caido | No se guarda, respuesta 500 (GlobalExceptionMiddleware) |
-| RabbitMQ caido | Producto se guarda, OutboxMessage queda pendiente. OutboxProcessor reintenta |
-| Consumer falla | Mensaje se queda en RabbitMQ con reintentos (at-least-once) |
+| Scenario | Result |
+|----------|--------|
+| Validation fails in Product | Nothing is created, 400 response with error |
+| SQL Server down | Nothing is saved, 500 response (GlobalExceptionMiddleware) |
+| RabbitMQ down | Product is saved, OutboxMessage remains pending. OutboxProcessor retries |
+| Consumer fails | Message stays in RabbitMQ with retries (at-least-once) |
 
-### Documentacion Relacionada
+### Related Documentation
 
-Para profundizar en cada artefacto, consulta los READMEs dedicados:
+To dive deeper into each artifact, check the dedicated READMEs:
 
-- [`README.DDD.md`](docs/SoftwareLearningGuide.Core.Business/README.DDD.md) - Entidad Product y su herencia de ProduceEvents
-- [`README.EventSourcing.md`](docs/SoftwareLearningGuide.Core.Business/README.EventSourcing.md) - Domain Events y su ciclo de vida
-- [`README.UnitOfWork.md`](docs/SoftwareLearningGuide.Infraestructure/README.UnitOfWork.md) - Como UnitOfWork despacha eventos y persiste
-- [`README.OutboxPattern.md`](docs/SoftwareLearningGuide.OutboxProcessor/README.OutboxPattern.md) - Transactional Outbox con MassTransit
-- [`README.CQRS.md`](docs/SoftwareLearningGuide.Application/README.CQRS.md) - Command/Query separation con MediatR
+- [`README.DDD.en.md`](docs/SoftwareLearningGuide.Core.Business/README.DDD.en.md) - Product entity and its ProduceEvents inheritance
+- [`README.EventSourcing.en.md`](docs/SoftwareLearningGuide.Core.Business/README.EventSourcing.en.md) - Domain Events and their lifecycle
+- [`README.UnitOfWork.en.md`](docs/SoftwareLearningGuide.Infraestructure/README.UnitOfWork.en.md) - How UnitOfWork dispatches events and persists
+- [`README.OutboxPattern.en.md`](docs/SoftwareLearningGuide.OutboxProcessor/README.OutboxPattern.en.md) - Transactional Outbox with MassTransit
+- [`README.CQRS.en.md`](docs/SoftwareLearningGuide.Application/README.CQRS.en.md) - Command/Query separation with MediatR
 
 ---
 
-## Stack Tecnologico
+## Technology Stack
 
 <p align="center">
   <img src="https://img.shields.io/badge/.NET_10-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 10">
@@ -628,7 +628,7 @@ Para profundizar en cada artefacto, consulta los READMEs dedicados:
 
 ---
 
-## Soporte y Recursos
+## Support and Resources
 
 - [Microsoft .NET Documentation](https://learn.microsoft.com/en-us/dotnet/)
 - [OpenTelemetry .NET](https://opentelemetry.io/docs/instrumentation/net/)
@@ -644,4 +644,4 @@ Para profundizar en cada artefacto, consulta los READMEs dedicados:
 
 ---
 
-**Feliz aprendizaje!**
+**Happy learning!**

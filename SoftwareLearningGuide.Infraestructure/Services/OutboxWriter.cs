@@ -5,10 +5,10 @@ using System.Text.Json;
 
 namespace SoftwareLearningGuide.Infraestructure.Services;
 
-/// <summary>
-/// Implementación de IOutboxWriter que persiste los Integration Events
-/// como entidades OutboxMessageEntity en la base de datos.
-/// </summary>
+
+
+
+
 public sealed class OutboxWriter : IOutboxWriter {
     private readonly ApplicationDbContext _context;
 

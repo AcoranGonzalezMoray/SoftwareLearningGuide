@@ -6,11 +6,11 @@ using SoftwareLearningGuide.Core.Business.Errors;
 using SoftwareLearningGuide.Core.Business.Exceptions;
 using SoftwareLearningGuide.Core.Business.ValueObjects;
 
-/// <summary>
-/// Agregado Order (Raíz del Agregado).
-/// Representa un pedido completo en el dominio de e-commerce.
-/// Encapsula y protege todas las reglas de negocio relacionadas con los pedidos.
-/// </summary>
+
+
+
+
+
 public class Order : ProduceEvents {
     private const int MaxProductsPerLine = 10;
     private readonly List<OrderLine> _lines = new();
@@ -140,9 +140,9 @@ public class Order : ProduceEvents {
         return Result<Money>.Success(totalAmount);
     }
 
-    /// <summary>
-    /// Calcula el precio promedio por línea del pedido usando Money.Divide.
-    /// </summary>
+
+
+
     public Result<Money> GetAverageLinePrice() {
         if (_lines.Count == 0)
             return Result<Money>.Failure(DomainErrors.Order.NoLinesToCalculateAverage());
@@ -154,9 +154,9 @@ public class Order : ProduceEvents {
         return totalResult.Value!.Divide(_lines.Count);
     }
 
-    /// <summary>
-    /// Obtiene la línea con mayor precio unitario usando Money.IsGreaterThan.
-    /// </summary>
+
+
+
     public Result<OrderLine?> GetMostExpensiveLine() {
         if (_lines.Count == 0)
             return Result<OrderLine?>.Success(null);
@@ -171,9 +171,9 @@ public class Order : ProduceEvents {
         return Result<OrderLine?>.Success(mostExpensive);
     }
 
-    /// <summary>
-    /// Obtiene la línea con menor precio unitario usando Money.IsLessThan.
-    /// </summary>
+
+
+
     public Result<OrderLine?> GetCheapestLine() {
         if (_lines.Count == 0)
             return Result<OrderLine?>.Success(null);
@@ -188,9 +188,9 @@ public class Order : ProduceEvents {
         return Result<OrderLine?>.Success(cheapest);
     }
 
-    /// <summary>
-    /// Verifica si alguna línea tiene precio unitario mayor al umbral usando Money.IsGreaterThan.
-    /// </summary>
+
+
+
     public Result<bool> HasItemsAbovePrice(Money threshold) {
         if (threshold == null)
             return Result<bool>.Failure(DomainErrors.Order.PriceThresholdCannotBeNull());
@@ -204,10 +204,10 @@ public class Order : ProduceEvents {
         return Result<bool>.Success(false);
     }
 
-    /// <summary>
-    /// Verifica si el total del pedido alcanza el mínimo requerido usando Money.IsGreaterThanOrEqual.
-    /// Útil para reglas como "envío gratuito a partir de $X".
-    /// </summary>
+
+
+
+
     public Result<bool> MeetsMinimumOrderValue(Money minimum) {
         if (minimum == null)
             return Result<bool>.Failure(DomainErrors.Order.MinimumOrderValueCannotBeNull());
@@ -219,9 +219,9 @@ public class Order : ProduceEvents {
         return totalResult.Value!.IsGreaterThanOrEqual(minimum);
     }
 
-    /// <summary>
-    /// Calcula el monto a reembolsar para un producto y cantidad específicos usando Money.Multiply.
-    /// </summary>
+
+
+
     public Result<Money> CalculateRefundForProduct(ProductId productId, int quantity) {
         if (productId == null)
             return Result<Money>.Failure(DomainErrors.Order.ProductIdCannotBeNull());
@@ -240,10 +240,10 @@ public class Order : ProduceEvents {
         return line.UnitPrice.Multiply(quantity);
     }
 
-    /// <summary>
-    /// Calcula la diferencia entre el total del pedido y otro monto usando Money.Subtract.
-    /// Útil para comparar precios o calcular diferencias entre pedidos.
-    /// </summary>
+
+
+
+
     public Result<Money> CalculateTotalDifference(Money otherTotal) {
         if (otherTotal == null)
             return Result<Money>.Failure(DomainErrors.Order.OtherTotalCannotBeNull());
@@ -255,9 +255,9 @@ public class Order : ProduceEvents {
         return totalResult.Value!.Subtract(otherTotal);
     }
 
-    /// <summary>
-    /// Verifica si dos líneas tienen el mismo precio unitario usando Money.IsEqual.
-    /// </summary>
+
+
+
     public Result<bool> HasEqualPriceLines(ProductId productId1, ProductId productId2) {
         if (productId1 == null)
             return Result<bool>.Failure(DomainErrors.Order.ProductId1CannotBeNull());
@@ -281,9 +281,9 @@ public class Order : ProduceEvents {
 
     #region Métodos de Comando
 
-    /// <summary>
-    /// Añade un producto al pedido o incrementa su cantidad si ya existe.
-    /// </summary>
+
+
+
     public Result AddProduct(Product product, int quantity) {
         var validationResult = ValidateProductForOrder(product, quantity);
         if (!validationResult.IsSuccess)
@@ -313,9 +313,9 @@ public class Order : ProduceEvents {
         return Result.Success();
     }
 
-    /// <summary>
-    /// Remueve un producto del pedido por su ProductId.
-    /// </summary>
+
+
+
     public Result RemoveProduct(ProductId productId) {
         if (productId == null)
             return Result.Failure(DomainErrors.Order.ProductIdCannotBeNull());
@@ -332,10 +332,10 @@ public class Order : ProduceEvents {
         return Result.Success();
     }
 
-    /// <summary>
-    /// Actualiza la cantidad de un producto en el pedido.
-    /// Si la cantidad es 0, elimina la línea.
-    /// </summary>
+
+
+
+
     public Result UpdateProductQuantity(ProductId productId, int newQuantity) {
         if (productId == null)
             return Result.Failure(DomainErrors.Order.ProductIdCannotBeNull());
@@ -363,9 +363,9 @@ public class Order : ProduceEvents {
         return line.UpdateQuantity(newQuantity);
     }
 
-    /// <summary>
-    /// Limpia todos los productos del pedido.
-    /// </summary>
+
+
+
     public Result Clear() {
         var pendingResult = EnsurePending();
         if (!pendingResult.IsSuccess)
@@ -375,9 +375,9 @@ public class Order : ProduceEvents {
         return Result.Success();
     }
 
-    /// <summary>
-    /// Confirma el pedido. Valida que no esté vacío, esté en Pending y el total sea mayor a cero.
-    /// </summary>
+
+
+
     public Result Confirm() {
         if (IsEmpty())
             return Result.Failure(DomainErrors.Order.CannotConfirmEmptyOrder());
@@ -406,9 +406,9 @@ public class Order : ProduceEvents {
         return Result.Success();
     }
 
-    /// <summary>
-    /// Marca el pedido como enviado.
-    /// </summary>
+
+
+
     public Result Ship() {
         if (Status != OrderStatus.Confirmed)
             return Result.Failure(
@@ -419,9 +419,9 @@ public class Order : ProduceEvents {
         return Result.Success();
     }
 
-    /// <summary>
-    /// Marca el pedido como entregado.
-    /// </summary>
+
+
+
     public Result Deliver() {
         if (Status != OrderStatus.Shipped)
             return Result.Failure(
@@ -432,9 +432,9 @@ public class Order : ProduceEvents {
         return Result.Success();
     }
 
-    /// <summary>
-    /// Cancela el pedido. Solo puede ser cancelado si está en Pending o Confirmed.
-    /// </summary>
+
+
+
     public Result Cancel() {
         if (Status == OrderStatus.Shipped || Status == OrderStatus.Delivered || Status == OrderStatus.Cancelled)
             return Result.Failure(
@@ -452,9 +452,9 @@ public class Order : ProduceEvents {
         return Result.Success();
     }
 
-    /// <summary>
-    /// Actualiza la dirección de envío del pedido.
-    /// </summary>
+
+
+
     public Result UpdateShippingAddress(Address newAddress) {
         if (newAddress == null)
             return Result.Failure(DomainErrors.Order.ShippingAddressCannotBeNull());

@@ -5,9 +5,9 @@ using SoftwareLearningGuide.Core.Business.ValueObjects;
 
 namespace SoftwareLearningGuide.Infraestructure.Data.Configurations;
 
-/// <summary>
-/// Configuración de EF para la entidad Customer.
-/// </summary>
+
+
+
 public class CustomerConfiguration : IEntityTypeConfiguration<Customer> {
     public void Configure(EntityTypeBuilder<Customer> builder) {
         builder.ToTable("Customers");

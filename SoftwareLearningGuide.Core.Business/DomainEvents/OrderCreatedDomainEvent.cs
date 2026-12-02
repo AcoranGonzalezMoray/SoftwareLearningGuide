@@ -1,9 +1,9 @@
 namespace SoftwareLearningGuide.Core.Business.DomainEvents;
 
-/// <summary>
-/// Evento de dominio que se publica cuando se crea una nueva Order.
-/// Los datos son inmutables (record) para garantizar integridad.
-/// </summary>
+
+
+
+
 public sealed record OrderCreatedDomainEvent : IDomainEvent {
     public Guid EventId { get; init; } = Guid.NewGuid();
     public DateTime OccurredOn { get; init; } = DateTime.UtcNow;

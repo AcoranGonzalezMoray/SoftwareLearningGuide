@@ -5,10 +5,10 @@ using System.Data;
 
 namespace SoftwareLearningGuide.Application.Query.GetAllOrders;
 
-/// <summary>
-/// Handler de MediatR para GetAllOrdersQuery.
-/// Usa Dapper para lectura directa contra la base de datos.
-/// </summary>
+
+
+
+
 public sealed class GetAllOrdersQueryHandler : IRequestHandler<GetAllOrdersQuery, Result<GetAllOrdersQueryResponse>> {
     private readonly IDbConnection _connection;
 

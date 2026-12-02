@@ -5,11 +5,11 @@ using SoftwareLearningGuide.Core.Business.DomainEvents;
 
 namespace SoftwareLearningGuide.Application.Command.NotificationHandlers;
 
-/// <summary>
-/// Handler de MediatR que escucha el Domain Event CustomerCreatedDomainEvent
-/// y registra un Integration Event en la tabla DomainOutboxMessages.
-/// El OutboxProcessor se encarga de publicarlo a RabbitMQ.
-/// </summary>
+
+
+
+
+
 public sealed class CustomerCreatedNotificationHandler : INotificationHandler<CustomerCreatedDomainEvent> {
     private readonly IOutboxWriter _outboxWriter;
 

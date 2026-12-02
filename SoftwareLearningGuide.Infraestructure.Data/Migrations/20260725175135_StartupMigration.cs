@@ -3,9 +3,9 @@
 #nullable disable
 
 namespace SoftwareLearningGuide.Infraestructure.Data.Migrations {
-    /// <inheritdoc />
+
     public partial class StartupMigration : Migration {
-        /// <inheritdoc />
+
         protected override void Up(MigrationBuilder migrationBuilder) {
             migrationBuilder.CreateTable(
                 name: "Customers",
@@ -91,7 +91,7 @@ namespace SoftwareLearningGuide.Infraestructure.Data.Migrations {
                 column: "OrderId");
         }
 
-        /// <inheritdoc />
+
         protected override void Down(MigrationBuilder migrationBuilder) {
             migrationBuilder.DropTable(
                 name: "Customers");

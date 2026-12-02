@@ -4,10 +4,10 @@ using SoftwareLearningGuide.Core.Business.Errors;
 using SoftwareLearningGuide.Core.Business.Exceptions;
 using SoftwareLearningGuide.Core.Business.ValueObjects;
 
-/// <summary>
-/// Entidad que representa una línea dentro de un Pedido (Order).
-/// Forma parte del agregado Order y no debe ser persistida independientemente.
-/// </summary>
+
+
+
+
 public class OrderLine {
     public OrderLineId Id { get; }
     public ProductId ProductId { get; }
@@ -45,9 +45,9 @@ public class OrderLine {
         CreatedAt = DateTime.UtcNow;
     }
 
-    /// <summary>
-    /// Crea una instancia de OrderLine con validación.
-    /// </summary>
+
+
+
     public static Result<OrderLine> Create(OrderLineId id, ProductId productId, string productName, Money unitPrice, int quantity) {
         try {
             return Result<OrderLine>.Success(new OrderLine(id, productId, productName, unitPrice, quantity));
@@ -57,14 +57,14 @@ public class OrderLine {
         }
     }
 
-    /// <summary>
-    /// Calcula el subtotal de esta línea (UnitPrice * Quantity).
-    /// </summary>
+
+
+
     public Result<Money> GetSubtotal() => UnitPrice.Multiply(Quantity);
 
-    /// <summary>
-    /// Actualiza la cantidad de la línea. Devuelve Failure si la cantidad es inválida.
-    /// </summary>
+
+
+
     public Result UpdateQuantity(int newQuantity) {
         if (newQuantity <= 0)
             return Result.Failure(DomainErrors.OrderLine.QuantityMustBeGreaterThanZero(ProductId.Value));

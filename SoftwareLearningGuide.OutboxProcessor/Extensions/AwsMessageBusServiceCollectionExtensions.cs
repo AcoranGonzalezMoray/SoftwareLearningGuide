@@ -7,10 +7,10 @@ using SoftwareLearningGuide.OutboxProcessor.Options;
 namespace SoftwareLearningGuide.OutboxProcessor.Extensions;
 
 public static class AwsMessageBusServiceCollectionExtensions {
-    /// <summary>
-    /// Registra el segundo bus de MassTransit con transporte AWS (SQS/SNS) solo para publicación.
-    /// Solo se registra si AWS.Enabled y AWS.Messaging.Enabled son true.
-    /// </summary>
+
+
+
+
     public static IServiceCollection AddAwsMessageBus(this IServiceCollection services, IConfiguration configuration) {
         var awsOptions = configuration
             .GetSection(CloudProvidersConfigurationOptions.SectionName)
